@@ -1,0 +1,290 @@
+[
+ [
+  "Lochertechnik",
+  "Engineering",
+  [
+   [
+    "Scharfe Kante",
+    "Sharp Edge",
+    "Drehe ein Los und wähle ein Feld mit Geld. Vor den Multiplikatoren kommt $1 zur Summe dazu.",
+    "Rotate a ticket and pick a spot with cash. Add $1 to the total before multipliers."
+   ],
+   [
+    "Stahlfeder",
+    "Steel Spring",
+    "In der Runde vor jedem Boss darfst du einmal mehr drehen.",
+    "Get one extra rotation in the round before each boss."
+   ],
+   [
+    "Eckenschliff",
+    "Corner Cut",
+    "Drehst du vor dem Lochen und wählst eine Ecke mit Geld, bekommst du dort $2 statt $1 extra.",
+    "Rotate before punching a corner with cash to add $2 instead of $1 before multipliers."
+   ],
+   [
+    "Kantenschliff",
+    "Edge Cut",
+    "Drehe ein Los und wähle ein Geldfeld am Rand, aber keine Ecke. Du bekommst $3 statt $1 extra.",
+    "Rotate before punching a cash spot on an edge, excluding corners. Add $3 instead of $1."
+   ],
+   [
+    "Breitkopf",
+    "Wide Head",
+    "Drehe vor der ersten Lochung der Runde. Wähle ein Randfeld ohne Ecke, um ein Nachbarfeld mitzulochen.",
+    "Rotate before your first punch each round. Pick an edge spot other than a corner to hit one extra neighbor."
+   ]
+  ]
+ ],
+ [
+  "Losdruck",
+  "Printing",
+  [
+   [
+    "Druckvorschau",
+    "Print Preview",
+    "Wenn du ein Los behältst, siehst du schon den Namen eines neuen Loses für die nächste Runde.",
+    "When choosing a ticket to keep, see the name of one new ticket for the next round."
+   ],
+   [
+    "Zweite Auflage",
+    "Second Edition",
+    "Im Kiosk kannst du für ein neues Los zwischen zwei Losarten wählen. Ein gekauftes Los ersetzt die Wahl.",
+    "Choose between two types of new ticket at the shop. Buying a ticket overrides your choice."
+   ],
+   [
+    "Lohntüte",
+    "Pay Packet",
+    "Vor jeder geraden Runde (2, 4, 6 …) ist „Zahltag“ im Kiosk die erste Losart zur Auswahl.",
+    "Before every even round (2, 4, 6…), the first ticket choice at the shop is Payday."
+   ],
+   [
+    "Dreierpack",
+    "Triple Pack",
+    "Im Kiosk ist „Dreier“ immer eine der beiden Losarten. Die andere Losart kannst du weiterhin wählen.",
+    "Triple Dip is always one of the two ticket choices at the shop. You can still pick the other type."
+   ],
+   [
+    "Durchschlag",
+    "Carbon Copy",
+    "Behalte für 1 Münze ein zweites Los. Für die nächste Runde kannst du dann nur kaufen oder kopieren.",
+    "Keep a second ticket for 1 coin. That leaves room for either a purchase or a copy next round."
+   ]
+  ]
+ ],
+ [
+  "Lochkunst",
+  "Holes",
+  [
+   [
+    "Goldfund",
+    "Gold Strike",
+    "Der erste Gewinn mit einem goldenen Loch bringt dir 1 Münze extra. Das gilt einmal pro Durchlauf.",
+    "The first time a gold hole pays out in a run, you earn 1 extra coin."
+   ],
+   [
+    "Goldrand",
+    "Gold Rim",
+    "Drehe ein Los, bevor du das erste goldene Loch der Runde nutzt. Dann zählt $1 extra vor den Multiplikatoren.",
+    "Rotate just before using the first gold hole of the round to add $1 before multipliers."
+   ],
+   [
+    "Goldene Mitte",
+    "Golden Center",
+    "Zu Beginn jedes Durchlaufs liegt auf dem Los „Restlos“ ein goldenes Loch in der Mitte.",
+    "At the start of each run, Old Stub has a gold hole in the center."
+   ],
+   [
+    "Goldene Ecke",
+    "Golden Corner",
+    "Zu Beginn jedes Durchlaufs liegt auf dem Los „Restlos“ ein goldenes Loch oben rechts.",
+    "At the start of each run, Old Stub has a gold hole in the top right corner."
+   ],
+   [
+    "Langzeitgedächtnis",
+    "Long Memory",
+    "Behältst du das Los, kannst du ungenutzte goldene Löcher noch eine Runde lang einsetzen.",
+    "Keep the ticket to use any unspent gold holes for one more round."
+   ]
+  ]
+ ],
+ [
+  "Glück",
+  "Luck",
+  [
+   [
+    "Spickzettel",
+    "Sneak Peek",
+    "Vor der ersten Lochung jeder Runde zeigt die Vorschau beim ersten Würfel etwa ×[3] statt ×[1–4].",
+    "Before your first punch each round, the preview shows the first die’s exact result, e.g. ×[3] instead of ×[1–4]."
+   ],
+   [
+    "Zweiter Wurf",
+    "Reroll",
+    "Wähle ein Feld, das einen Würfel auslöst. Vor der ersten Lochung jeder Runde kannst du für 3 Konfetti neu würfeln.",
+    "Pick a spot that triggers a die. Spend 3 scraps to reroll once before the first punch of the round."
+   ],
+   [
+    "Sicherer Wurf",
+    "Safe Roll",
+    "Der erste Würfel jeder Runde zählt mindestens ×2, auch wenn du eine 1 würfelst.",
+    "The first die each round pays at least ×2, even if you roll a 1."
+   ],
+   [
+    "Rückenwind",
+    "Tailwind",
+    "Zeigt der erste Würfel der Runde eine 3, bekommst du ×4 statt ×3.",
+    "If the first die of the round rolls a 3, you get ×4 instead of ×3."
+   ],
+   [
+    "Doppelwurf",
+    "Lucky Pair",
+    "Der erste Würfel jeder Runde wird zweimal geworfen. Der höhere Multiplikator zählt.",
+    "Roll the first die of each round twice and use the higher multiplier."
+   ]
+  ]
+ ],
+ [
+  "Wirtschaft",
+  "Economics",
+  [
+   [
+    "Startkapital",
+    "Seed Money",
+    "Du startest jeden Durchlauf mit 1 Münze.",
+    "Start each run with 1 coin."
+   ],
+   [
+    "Stammkunde",
+    "Regular",
+    "Beim ersten Kioskbesuch an jedem Schauplatz kannst du einmal kostenlos neu mischen.",
+    "On your first shop visit at each venue, reroll the offers once for free."
+   ],
+   [
+    "Großhandel",
+    "Wholesale",
+    "Das erste Los, das du an einem Schauplatz kaufst, kostet 1 statt 2 Münzen.",
+    "The first ticket you buy at each venue costs 1 coin instead of 2."
+   ],
+   [
+    "Chefprämie",
+    "Boss Bonus",
+    "Besiege den ersten Boss „Papierstau“. Dafür bekommst du 2 Münzen extra.",
+    "Beat Paper Jam, the first boss, to earn 2 extra coins."
+   ],
+   [
+    "Frühkassierer",
+    "Early Bird",
+    "Kassiere mit mindestens einer übrigen Lochung. Die erste dafür ausgezahlte Münze pro Schauplatz zählt doppelt.",
+    "Once per venue, the first coin you earn for an unused punch at cash-out is doubled."
+   ]
+  ]
+ ],
+ [
+  "Recycling",
+  "Recycling",
+  [
+   [
+    "Papierrest",
+    "Offcuts",
+    "Du startest jeden Durchlauf mit 3 Konfetti.",
+    "Start each run with 3 scraps."
+   ],
+   [
+    "Sammelkorb",
+    "Paper Basket",
+    "Die erste Lochung jeder Runde bringt dir 1 Konfetti extra.",
+    "Earn 1 extra scrap on your first punch each round."
+   ],
+   [
+    "Trostpflaster",
+    "Silver Lining",
+    "Für jede Niete, die du lochst, bekommst du 1 Konfetti extra.",
+    "Earn 1 extra scrap for each VOID you punch."
+   ],
+   [
+    "Goldstaub",
+    "Gold Dust",
+    "Jedes goldene Loch, das du nutzt, bringt dir 1 Konfetti extra.",
+    "Earn 1 extra scrap for each gold hole you use."
+   ],
+   [
+    "Reparaturset",
+    "Patch Kit",
+    "Wähle ein frisch gelochtes Feld. Für 10 Konfetti holst du den Aufdruck zurück. Einmal pro Runde.",
+    "Select a freshly punched spot. Spend 10 scraps to restore its original symbol once per round."
+   ]
+  ]
+ ],
+ [
+  "Automatisierung",
+  "Automation",
+  [
+   [
+    "Merker",
+    "Bookmark",
+    "Zu Beginn der nächsten Runde ist wieder das zuletzt gewählte Feld markiert.",
+    "Start the next round with the same spot selected."
+   ],
+   [
+    "Spurensuche",
+    "Trace",
+    "Rote Punkte auf dem linken Los zeigen, wo du in dieser Runde schon gelocht hast.",
+    "Red dots on the left ticket show where you have already punched this round."
+   ],
+   [
+    "Geldpaare",
+    "Cash Pairs",
+    "Ein Stern auf dem mittleren Los zeigt, wo mindestens zwei Lose an derselben Stelle Geld haben.",
+    "A star on the middle ticket marks spots where at least two tickets show cash."
+   ],
+   [
+    "Goldsuche",
+    "Gold Finder",
+    "Ein Stern auf dem mittleren Los zeigt, wo Geld und ein goldenes Loch übereinanderliegen.",
+    "A star on the middle ticket marks spots where cash lines up with a gold hole."
+   ],
+   [
+    "Echo",
+    "Echo",
+    "Drehe vor der zweiten Lochung. Bringen beide Lochungen Geld, triffst du auch das nächste Geldfeld.",
+    "Rotate before punch two. If both punches pay out, hit the next cash spot as well."
+   ]
+  ]
+ ],
+ [
+  "Verbotener Druck",
+  "Forbidden Printing",
+  [
+   [
+    "Vorwarnung",
+    "Forewarning",
+    "Öffne „Talente“ (T), um schon ab der ersten Runde am Schauplatz die nächste Bossregel zu sehen.",
+    "Open Skills (T) to see the boss rule from the first round at each venue."
+   ],
+   [
+    "Schaufenster",
+    "Window Shopping",
+    "Öffne während der Runde „Talente“ (T). Dort siehst du die nächsten drei Angebote im Kiosk.",
+    "Open Skills (T) during a round to see the next three shop offers."
+   ],
+   [
+    "Schnellverkauf",
+    "Quick Sale",
+    "Einmal pro Runde kannst du 1 Drehung abgeben. Beim nächsten Lochen zählen $3 extra vor den Multiplikatoren.",
+    "Once per round, trade 1 rotation for $3 extra at the next selected spot before multipliers."
+   ],
+   [
+    "Schmiergeld",
+    "Grease Money",
+    "Einmal pro Runde kannst du für 1 Münze eine zusätzliche Drehung kaufen. Gilt nicht bei Papierstau.",
+    "Buy one extra rotation for 1 coin once per round, except during Paper Jam."
+   ],
+   [
+    "Überdruck",
+    "Overprint",
+    "Wähle eine Niete und ersetze sie für 2 Münzen durch den Multiplikator ×3. Einmal pro Runde.",
+    "Select a VOID and spend 2 coins to replace it with ×3. Once per round."
+   ]
+  ]
+ ]
+]

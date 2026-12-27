@@ -1,0 +1,1344 @@
+{
+  "market": [
+    "Schwarzmarkt",
+    "Black Market"
+  ],
+  "market_round": [
+    "Runde %02d   ·   Ziel $%d",
+    "Round %02d   ·   Target $%d"
+  ],
+  "market_pick": [
+    "Angebot auswählen",
+    "Select an offer"
+  ],
+  "market_tip": [
+    "Wähle höchstens einen Handel. Du kannst auch ohne Risiko weiterziehen.",
+    "Pick one deal or walk away and play the round as usual."
+  ],
+  "market_skip": [
+    "Ohne Handel",
+    "Walk away"
+  ],
+  "market_take": [
+    "Einschlagen",
+    "Take deal"
+  ],
+  "trade_double": [
+    [
+      "Doppeltes Spiel",
+      "2. Lochung mit Drehung ×2",
+      "Du hast eine Drehung",
+      "weniger als sonst.",
+      "Drehe vor der zweiten Lochung. Erreichst du damit erstmals das Ziel, gibt es 2 Münzen extra."
+    ],
+    [
+      "Double Stakes",
+      "Rotate for ×2 on punch 2",
+      "You have one fewer",
+      "rotation this round.",
+      "Rotate before your second punch. Reach the target for the first time on that punch for 2 extra coins."
+    ]
+  ],
+  "trade_blind": [
+    [
+      "Blindflug",
+      "Sofort +3 Münzen",
+      "Das rechte Los bleibt bis zur",
+      "ersten Lochung verdeckt.",
+      "Bon und Talente sind erst nach der ersten Lochung verfügbar."
+    ],
+    [
+      "Flying Blind",
+      "Gain 3 coins now",
+      "The right ticket stays hidden",
+      "until your first punch.",
+      "Your receipt and talents become available after the first punch."
+    ]
+  ],
+  "trade_fake": [
+    [
+      "Falschgeld",
+      "Jeder Geldbetrag +$8",
+      "Zwei Geldfelder werden",
+      "zu Nieten.",
+      "Die Aufdrucke gelten für diese Runde. Der Bonus steht direkt auf den Losen."
+    ],
+    [
+      "Funny Money",
+      "Add $8 to every cash spot",
+      "Two cash spots",
+      "become VOIDs.",
+      "Temporary values are printed directly on the tickets for this round."
+    ]
+  ],
+  "trade_time": [
+    [
+      "Zeitmaschine",
+      "Eine Lochung zurücknehmen",
+      "Kostet jetzt 2 Münzen.",
+      "Gilt auch beim letzten Zug.",
+      "Entscheide nach jeder Lochung. Einmal zurückspulen, der gleiche Wurf bleibt gleich."
+    ],
+    [
+      "Time Machine",
+      "Undo one punch",
+      "Pay 2 coins now.",
+      "Works on your last turn too.",
+      "Decide after each punch. Rewind once. Replaying the same punch keeps its roll."
+    ]
+  ],
+  "trade_curse": [
+    [
+      "Verfluchtes Los",
+      "Links ein ×4 für diese Runde",
+      "Du musst das linke Los",
+      "drei Runden lang spielen.",
+      "Ein Geldfeld links wird zum ×4. Schaffst du alle drei Runden, gibt es 2 Münzen extra."
+    ],
+    [
+      "Cursed Ticket",
+      "One ×4 on the left this round",
+      "Play the left ticket",
+      "for three rounds.",
+      "One cash spot on the left becomes ×4. Clear all three rounds for 2 extra coins."
+    ]
+  ],
+  "curse_keep": [
+    "Verflucht! Behalte das linke Los noch zwei Runden.",
+    "Cursed! Keep the left ticket for two more rounds."
+  ],
+  "curse_keep_one": [
+    "Verflucht! Behalte das linke Los noch eine Runde.",
+    "Cursed! Keep the left ticket for one more round."
+  ],
+  "sealed": [
+    "Gesperrt",
+    "Locked"
+  ],
+  "blind_hint": [
+    "Blindflug · Das rechte Los und der Bon werden nach der ersten Lochung sichtbar.",
+    "Flying Blind · The right ticket and receipt are revealed after the first punch."
+  ],
+  "blind_receipt": [
+    "Blindflug   ·   $???",
+    "Flying Blind   ·   $???"
+  ],
+  "accept_hit": [
+    "Lochung behalten  [↵]",
+    "Keep punch  [↵]"
+  ],
+  "rewind": [
+    "Zurückspulen  [R]",
+    "Rewind  [R]"
+  ],
+  "rewind_warning": [
+    "Wenn du die Lochung behältst, endet dein Durchlauf.",
+    "Keeping this punch ends your run."
+  ],
+  "rewind_hint": [
+    "Du kannst genau eine Lochung zurücknehmen. Die vier Münzen bleiben bezahlt.",
+    "You can undo one punch. The four coins stay spent."
+  ],
+  "new_receipt": [
+    "Neuer Bonrekord · $%d",
+    "New receipt record · $%d"
+  ],
+  "records": [
+    "Rekorde",
+    "Records"
+  ],
+  "metrics": [
+    [
+      "Bester Bon",
+      "Beste Runde",
+      "Größte Kette",
+      "Durchläufe",
+      "Siege",
+      "Niederlagen",
+      "Runden geschafft",
+      "Bosse besiegt",
+      "Punktlandungen",
+      "Lose erhalten",
+      "Lochungen",
+      "Gesamtgewinn"
+    ],
+    [
+      "Best receipt",
+      "Best round",
+      "Longest chain",
+      "Runs started",
+      "Wins",
+      "Losses",
+      "Rounds cleared",
+      "Bosses beaten",
+      "Exact payouts",
+      "Tickets dealt",
+      "Punches",
+      "Total payout"
+    ]
+  ],
+  "record_tip": [
+    "Die Kette zählt getroffene Positionen pro Lochung. Die Übung zählt nicht.",
+    "Chain length counts spots hit in one punch. Practice is excluded."
+  ],
+  "boss_round": [
+    "BOSSRUNDE",
+    "BOSS ROUND"
+  ],
+  "boss_go": [
+    "Los geht’s!",
+    "Let’s play!"
+  ],
+  "boss_rules": [
+    [
+      [
+        "Alle Drehungen sind blockiert.",
+        "Nutze die Lose so, wie sie liegen."
+      ],
+      [
+        "Von jedem Feld bleibt nur die Hälfte.",
+        "Aus $25 werden abgerundet $12."
+      ],
+      [
+        "Nach jeder Lochung dreht sich das rechte",
+        "Los kostenlos um 90° im Uhrzeigersinn."
+      ],
+      [
+        "Die Bank halbiert jeden Eckgewinn.",
+        "Auch bei Ketten wird abgerundet."
+      ]
+    ],
+    [
+      [
+        "All turns are blocked.",
+        "Play the tickets as dealt."
+      ],
+      [
+        "Keep half of each spot’s payout.",
+        "The taxman rounds $25 down to $12."
+      ],
+      [
+        "After each punch, the right ticket turns",
+        "90° clockwise for free."
+      ],
+      [
+        "The house halves each corner payout.",
+        "It rounds down even on chain hits."
+      ]
+    ]
+  ],
+  "welcome": [
+    "Willkommen bei Glückstreffer!",
+    "Welcome to Lucky Punch!"
+  ],
+  "intro_spot": [
+    "Wähle ein Feld. Du lochst dieselbe Stelle auf allen drei Losen.",
+    "Pick a spot. One punch hits that spot on all three tickets."
+  ],
+  "intro_goal": [
+    "Drehe die Lose, um Geld und Multiplikatoren zu kombinieren.",
+    "Rotate the tickets to line up cash and multipliers."
+  ],
+  "intro_cash": [
+    "Erreiche das Rundenziel und kassiere.",
+    "Reach the round goal and cash out."
+  ],
+  "intro_play": [
+    "ÜBUNG STARTEN",
+    "START TUTORIAL"
+  ],
+  "intro_skip": [
+    "Zum Hauptmenü",
+    "Skip to menu"
+  ],
+  "practice_done": [
+    "ÜBUNG ABGESCHLOSSEN!",
+    "TUTORIAL COMPLETE!"
+  ],
+  "practice_success": [
+    "Du hast beide Rundenziele erreicht.",
+    "You reached both round goals."
+  ],
+  "practice_next": [
+    "Wähle im Hauptmenü „Neuer Durchlauf“ und such dir einen Locher aus.",
+    "Choose “New Run” in the main menu and pick your punch."
+  ],
+  "practice_menu": [
+    "ZUM HAUPTMENÜ",
+    "MAIN MENU"
+  ],
+  "intro_length": [
+    "2 geführte Runden",
+    "2 guided rounds"
+  ],
+  "base_cash": [
+    "Grundbetrag",
+    "Base cash"
+  ],
+  "multiplier": [
+    "Multiplikator",
+    "Multiplier"
+  ],
+  "skip_count": [
+    "Klick oder Leertaste zum Überspringen",
+    "Click or press Space to skip"
+  ],
+  "goal_hit": [
+    "ZIEL ERREICHT!",
+    "GOAL REACHED!"
+  ],
+  "used_extra": [
+    "Diese Runde verbraucht",
+    "Used this round"
+  ],
+  "active_extras": [
+    "Aktiv",
+    "Active"
+  ],
+  "title": [
+    "TREFFER",
+    "PUNCH"
+  ],
+  "names": [
+    [
+      "RESTLOS",
+      "ZAHLTAG",
+      "DREIER",
+      "GELDREGEN",
+      "VIERER"
+    ],
+    [
+      "OLD STUB",
+      "PAYDAY",
+      "TRIPLE DIP",
+      "WINDFALL",
+      "FOURFOLD"
+    ]
+  ],
+  "goal": [
+    "ZIEL",
+    "GOAL"
+  ],
+  "round": [
+    "RUNDE",
+    "ROUND"
+  ],
+  "turns": [
+    "Drehungen",
+    "Turns"
+  ],
+  "presses": [
+    "Lochungen",
+    "Punches"
+  ],
+  "punch": [
+    "LOCHEN",
+    "PUNCH"
+  ],
+  "void": [
+    "NIETE",
+    "VOID"
+  ],
+  "spent": [
+    "Schon gelocht",
+    "Already punched"
+  ],
+  "undo": [
+    "Zurück",
+    "Undo"
+  ],
+  "keep": [
+    "BEHALTEN",
+    "KEEP"
+  ],
+  "collect": [
+    "Kassieren",
+    "Cash out"
+  ],
+  "choice": [
+    "Wähle ein Los. Jedes goldene Loch verdreifacht nächste Runde einmal den Gewinn an dieser Stelle.",
+    "Keep one ticket. Each gold hole triples the payout at that spot once next round."
+  ],
+  "hint": [
+    "Wähle ein Feld. Du lochst dieselbe Stelle auf allen drei Losen.",
+    "Pick a spot. You punch the same spot on all three tickets."
+  ],
+  "spots": [
+    [
+      "oben links",
+      "oben in der Mitte",
+      "oben rechts",
+      "links in der Mitte",
+      "in der Mitte",
+      "rechts in der Mitte",
+      "unten links",
+      "unten in der Mitte",
+      "unten rechts"
+    ],
+    [
+      "top left",
+      "top center",
+      "top right",
+      "middle left",
+      "center",
+      "middle right",
+      "bottom left",
+      "bottom center",
+      "bottom right"
+    ]
+  ],
+  "rotate_left": [
+    "nach links",
+    "counterclockwise"
+  ],
+  "rotate_right": [
+    "nach rechts",
+    "clockwise"
+  ],
+  "practice_turn": [
+    "Drehe „%s“ einmal %s. Dann bringt das Feld %s %s = $%d.",
+    "Turn %s once %s. The %s spot will pay %s = $%d."
+  ],
+  "practice_pick": [
+    "Wähle das Feld %s. Dort bringen die drei Lose zusammen %s = $%d.",
+    "Select the %s spot. The three tickets there pay %s = $%d."
+  ],
+  "practice_win": [
+    "Drücke LOCHEN für $%d auf allen drei Losen zusammen. Aus $%d werden $%d. Dein Ziel ist $%d.",
+    "Press PUNCH to hit all three tickets for $%d. Your total goes from $%d to $%d. The goal is $%d."
+  ],
+  "practice_short": [
+    "Letzte Lochung! Dieses Feld bringt $%d. Zum Ziel fehlen noch $%d.",
+    "Last punch! This spot pays $%d. You still need $%d."
+  ],
+  "practice_hit": [
+    "Loche hier für $%d. Danach fehlen dir noch $%d zum Ziel.",
+    "Punch here for $%d. You’ll need another $%d to reach the goal."
+  ],
+  "ready": [
+    "Kassieren bringt 1 Münze je freier Lochung. Neue Löcher zählen auf dem gewählten Los nächste Runde ×3.",
+    "Earn 1 coin per unused punch or punch again? Each new hole on the ticket you keep gives ×3 next round."
+  ],
+  "ready_bank": [
+    "Nimm 1 Lochung mit oder loche weiter. Neue Löcher auf dem Los, das du behältst, zählen nächste Runde ×3.",
+    "Carry 1 punch over or punch again. New holes on the ticket you keep give ×3 next round."
+  ],
+  "last": [
+    "Ziel erreicht! Kassiere für den Abschlussbonus.",
+    "Goal reached! Cash out for your final bonus."
+  ],
+  "win": [
+    "HAUPTGEWINN",
+    "JACKPOT"
+  ],
+  "loss": [
+    "ZIEL VERFEHLT",
+    "GOAL MISSED"
+  ],
+  "retry": [
+    "NOCH MAL",
+    "PLAY AGAIN"
+  ],
+  "help": [
+    "SO GEHT’S",
+    "HOW TO PLAY"
+  ],
+  "back": [
+    "ZURÜCK",
+    "BACK"
+  ],
+  "coins": [
+    "Münzen",
+    "Coins"
+  ],
+  "rules": [
+    [
+      "Erreiche das Rundenziel. Mit der Leertaste kassierst du.",
+      "Du lochst dieselbe Stelle auf allen drei Losen.",
+      "Dunkles Loch ohne ×3 · Der Bonus ist verbraucht.",
+      "Erst Geldbeträge addieren, dann Multiplikatoren anwenden.",
+      "Gold · ×3 gilt jetzt. Eine Niete streicht den Feldgewinn.",
+      "Gestrichelt · ×3 nächste Runde auf dem behaltenen Los.",
+      "Du bekommst 3 Münzen und eine mehr für jede ungenutzte Lochung.",
+      "Pfeile wählen   ·   Tab wechselt das Los   ·   Q / E drehen",
+      "Esc setzt Drehungen zurück   ·   Eingabe bestätigt"
+    ],
+    [
+      "Reach the round goal. Press Space to cash out.",
+      "You punch the same spot on all three tickets.",
+      "Dark hole without ×3 · The bonus is spent.",
+      "Cash adds up. Multipliers apply to the sum.",
+      "Solid gold · ×3 applies now. VOID cancels that spot.",
+      "Dashed ring · ×3 next round on the ticket you keep.",
+      "Cash out for 3 coins plus 1 per unused punch.",
+      "Arrows select   ·   Tab switches tickets   ·   Q / E rotate",
+      "Esc undoes staged turns   ·   Enter confirms"
+    ]
+  ],
+  "skip": [
+    "Leertaste zum Kassieren",
+    "Space to cash out"
+  ],
+  "sound": [
+    "Ton",
+    "Sound"
+  ],
+  "off": [
+    "aus",
+    "off"
+  ],
+  "families": [
+    [
+      "RESTLOS",
+      "ZAHLTAG",
+      "DREIER",
+      "KNALLER",
+      "ZOCKER",
+      "KRONE",
+      "WIRBEL",
+      "POKER",
+      "SILBERLOS",
+      "GOLDLOS",
+      "FLUCHLOS"
+    ],
+    [
+      "OLD STUB",
+      "PAYDAY",
+      "TRIPLE DIP",
+      "FIRECRACKER",
+      "HIGH ROLLER",
+      "ROYAL RUN",
+      "WHIRL",
+      "POKER",
+      "SILVER",
+      "GOLD",
+      "CURSED"
+    ]
+  ],
+  "venues": [
+    [
+      "Kiosk",
+      "Tankstelle",
+      "Jahrmarkt",
+      "Casino"
+    ],
+    [
+      "Kiosk",
+      "Gas station",
+      "Carnival",
+      "Casino"
+    ]
+  ],
+  "carousel": [
+    "KARUSSELL · Rechtes Los dreht ↻",
+    "CAROUSEL · Right ticket spins ↻"
+  ],
+  "house": [
+    "BANK · Ecken zahlen 50 %",
+    "HOUSE · Corners pay 50%"
+  ],
+  "carousel_hint": [
+    "Nach jeder Lochung dreht sich das rechte Los um 90° im Uhrzeigersinn.",
+    "After each punch the right ticket turns 90° clockwise."
+  ],
+  "house_hint": [
+    "Die Bank halbiert jeden Eckgewinn und rundet ab. Auch bei Zusatztreffern!",
+    "The house halves each corner payout and rounds down, including extra hits."
+  ],
+  "jam": [
+    "PAPIERSTAU · Keine Drehungen",
+    "PAPER JAM · No turns"
+  ],
+  "tax": [
+    "FINANZAMT · 50 % pro Feld",
+    "TAXMAN · 50% per spot"
+  ],
+  "next": [
+    "Als Nächstes",
+    "Next up"
+  ],
+  "new": [
+    "NEUER DURCHLAUF",
+    "NEW RUN"
+  ],
+  "resume": [
+    "WEITERSPIELEN",
+    "CONTINUE"
+  ],
+  "menu": [
+    "Menü",
+    "Menu"
+  ],
+  "reset_intro": [
+    "Einführung zurücksetzen",
+    "Reset introduction"
+  ],
+  "settings": [
+    "Einstellungen",
+    "Settings"
+  ],
+  "training": [
+    "Übung",
+    "Tutorial"
+  ],
+  "tools": [
+    [
+      "Handlocher",
+      "Bürolocher",
+      "Sternlocher"
+    ],
+    [
+      "Standard",
+      "Office punch",
+      "Star punch"
+    ]
+  ],
+  "charging": [
+    "Einzelfeld",
+    "Single spot"
+  ],
+  "charged": [
+    "Auch rechts",
+    "Also right"
+  ],
+  "charged_star": [
+    "Auch diagonal",
+    "Also diagonals"
+  ],
+  "toolinfo": [
+    [
+      "Ein Feld · 3 Lochungen · 2 Drehungen",
+      "Ab Lochung 2 auch rechts · 2 Lochungen · 2 Drehungen",
+      "Ab Lochung 2 auch diagonal · 2 Lochungen · 1 Drehung"
+    ],
+    [
+      "One spot · 3 punches · 2 turns",
+      "Hits right from punch 2 · 2 punches · 2 turns",
+      "Hits diagonals from punch 2 · 2 punches · 1 turn"
+    ]
+  ],
+  "locks": [
+    [
+      "",
+      "Kassiere, solange du noch lochen kannst.",
+      "Loche fünf Felder auf einmal."
+    ],
+    [
+      "",
+      "Finish a round with a punch left.",
+      "Hit five spots in one punch."
+    ]
+  ],
+  "unlock": [
+    "Freigeschaltet",
+    "Unlocked"
+  ],
+  "start": [
+    "START",
+    "START"
+  ],
+  "select": [
+    "LOCHER WÄHLEN",
+    "CHOOSE A PUNCH"
+  ],
+  "overwrite": [
+    "Ein neuer Start ersetzt den laufenden Spielstand.",
+    "Starting over replaces your current run."
+  ],
+  "route": [
+    "Vom Kiosk ins Casino  ·  16 Runden",
+    "Kiosk to casino  ·  16 rounds"
+  ],
+  "music": [
+    "Musik",
+    "Music"
+  ],
+  "volume": [
+    "Geräusche",
+    "Sound effects"
+  ],
+  "motion": [
+    "Animationen",
+    "Animations"
+  ],
+  "language": [
+    "Sprache",
+    "Language"
+  ],
+  "on": [
+    "an",
+    "on"
+  ],
+  "star": [
+    "Stern",
+    "Star"
+  ],
+  "die": [
+    "Würfel",
+    "Die"
+  ],
+  "bomb": [
+    "Bombe",
+    "Bomb"
+  ],
+  "crown": [
+    "Krone",
+    "Crown"
+  ],
+  "tip_star": [
+    "Stern · Locht die Felder direkt darüber, darunter, links und rechts mit.",
+    "Star · Also punches the spots directly above, below, left and right."
+  ],
+  "tip_bomb": [
+    "Bombe · Locht alle Nachbarfelder, auch diagonal.",
+    "Bomb · Punches every surrounding spot, including diagonals."
+  ],
+  "tip_crown": [
+    "Krone · Ab der nächsten Lochung zählen alle Gewinne bis zum Rundenende doppelt.",
+    "Crown · Double all payouts from the next punch until the end of this round."
+  ],
+  "tip_die": [
+    "Würfel · Erst beim Lochen steht der Multiplikator fest. [1–4] bedeutet ×1 bis ×4.",
+    "Die · Roll when you punch. [1–4] means the multiplier can be ×1 to ×4."
+  ],
+  "tip_void": [
+    "Niete · Der Gewinn an dieser Stelle entfällt auf allen drei Losen. Andere Treffer zählen weiter.",
+    "VOID · Cancels this spot across all three tickets. Other hits still count."
+  ],
+  "tip_cut": [
+    "Gestrichelter Ring · Behalte dieses Los. Dann zählt diese Stelle nächste Runde einmal ×3.",
+    "Dashed ring · Keep this ticket to triple the payout here once next round."
+  ],
+  "tip_empty": [
+    "Dunkles Loch · Dieses Los trägt hier nichts mehr bei. Die anderen Lose zählen weiter.",
+    "Dark hole · This ticket adds nothing here. The other tickets still count."
+  ],
+  "tip_bonus": [
+    "Goldenes Loch · Verdreifacht den Gewinn an dieser Stelle einmal. Aus $5 werden $15.",
+    "Gold hole · Triples this spot’s payout once. $5 becomes $15."
+  ],
+  "tip_big": [
+    "Großdruck · $%d × 2 = $%d. Der grüne Betrag enthält den Bonus bereits.",
+    "Big Print · $%d × 2 = $%d. The green amount already includes the bonus."
+  ],
+  "tip_money": [
+    "Geld · Addiere die Beträge an dieser Stelle auf allen drei Losen. Danach gelten die Multiplikatoren.",
+    "Cash · Add the amounts at this spot across all three tickets before applying multipliers."
+  ],
+  "tip_factor": [
+    "Multiplikator · Multipliziert die Summe an dieser Stelle. Aus $3 und $5 werden mit ×2 also $16.",
+    "Multiplier · Applies to the total at this spot. With ×2, $3 and $5 pay $16."
+  ],
+  "tip_right": [
+    "Im Uhrzeigersinn drehen (E)",
+    "Rotate clockwise (E)"
+  ],
+  "tip_left": [
+    "Gegen den Uhrzeigersinn drehen (Q)",
+    "Rotate counterclockwise (Q)"
+  ],
+  "tip_receipt": [
+    "Bon öffnen · Alle Felder, Multiplikatoren und Abzüge (B)",
+    "Open receipt · All spots, multipliers and deductions (B)"
+  ],
+  "receipt": [
+    "BON",
+    "RECEIPT"
+  ],
+  "fields": [
+    "Felder",
+    "Spots"
+  ],
+  "net": [
+    "Netto",
+    "Net"
+  ],
+  "gross": [
+    "Brutto",
+    "Gross"
+  ],
+  "preview": [
+    "Vorschau",
+    "Preview"
+  ],
+  "paid": [
+    "Ausgezahlt",
+    "Paid"
+  ],
+  "short": [
+    "Es fehlen $%d zum Ziel.",
+    "You fell $%d short."
+  ],
+  "scraps": [
+    "Konfetti",
+    "Scraps"
+  ],
+  "total": [
+    "Gesamt",
+    "Total"
+  ],
+  "again": [
+    "Zum Menü",
+    "Main menu"
+  ],
+  "lastbon": [
+    "Letzter Bon",
+    "Last receipt"
+  ],
+  "turnhint": [
+    "Drehen mit Q / E · Bon mit B · Hilfe mit H",
+    "Turn with Q / E · Receipt with B · Help with H"
+  ],
+  "kiosk": [
+    "KIOSK",
+    "SHOP"
+  ],
+  "free": [
+    "BOSSPRÄMIE",
+    "BOSS REWARD"
+  ],
+  "gift": [
+    "Eine Verbesserung gratis wählen",
+    "Choose one free upgrade"
+  ],
+  "skipgift": [
+    "Verzichten",
+    "Skip reward"
+  ],
+  "proceed": [
+    "Weiter",
+    "Continue"
+  ],
+  "reroll": [
+    "Neu mischen",
+    "Reroll"
+  ],
+  "buy": [
+    "Kaufen",
+    "Buy"
+  ],
+  "sold": [
+    "Verkauft",
+    "Sold"
+  ],
+  "active": [
+    "Ausrüstung",
+    "Loadout"
+  ],
+  "ticket": [
+    "Los kaufen",
+    "Buy ticket"
+  ],
+  "lockedin": [
+    "Reserviert",
+    "Reserved"
+  ],
+  "sell": [
+    "10 Konfetti → 1 Münze",
+    "10 scraps → 1 coin"
+  ],
+  "remove": [
+    "Ersetzen",
+    "Replace"
+  ],
+  "replace": [
+    "Wähle die Verbesserung, die du abgeben möchtest.",
+    "Choose the upgrade you want to give up."
+  ],
+  "gone": [
+    "Dieser Effekt entfällt",
+    "You will lose this effect"
+  ],
+  "replacebtn": [
+    "Tauschen",
+    "Swap"
+  ],
+  "copy": [
+    "Los kopieren",
+    "Copy ticket"
+  ],
+  "uncopy": [
+    "Kopie entfernen",
+    "Remove copy"
+  ],
+  "freeprice": [
+    "Gratis",
+    "Free"
+  ],
+  "grade": [
+    [
+      "Gewöhnlich",
+      "Ungewöhnlich",
+      "Selten"
+    ],
+    [
+      "Common",
+      "Uncommon",
+      "Rare"
+    ]
+  ],
+  "kept": [
+    "Behalten",
+    "Kept"
+  ],
+  "refund": [
+    "Lochung erstattet",
+    "Punch refunded"
+  ],
+  "refundnext": [
+    "Lochung frei",
+    "Free punch"
+  ],
+  "copyrisk": [
+    "Kein sicherer Gewinnweg gefunden. Entferne die Kopie oder ergänze deine Ausrüstung.",
+    "No safe route found. Remove the copy or improve your loadout."
+  ],
+  "opengear": [
+    "Extras",
+    "Gear"
+  ],
+  "ticketinfo": [
+    "Dieses Los kommt in den ersten freien Platz.",
+    "This ticket goes in the first open slot."
+  ],
+  "milled": [
+    "Fabrik",
+    "Mill"
+  ],
+  "equipment": [
+    "Aktive Verbesserungen",
+    "Active upgrades"
+  ],
+  "noupgrades": [
+    "Nach der ersten Runde öffnet der Kiosk.",
+    "The shop opens after the first round."
+  ],
+  "bank": [
+    "+1 Lochung",
+    "+1 punch"
+  ],
+  "copies": [
+    "Kopie aktiv",
+    "Copy active"
+  ],
+  "loss_copy": [
+    "Auch die gewählte Kopie entfällt.",
+    "The selected copy will also be removed."
+  ],
+  "tagline": [
+    "Drei Lose. Ein Locher. Kein Erbarmen.",
+    "Three tickets. One punch. No mercy."
+  ],
+  "window_title": [
+    "Glückstreffer",
+    "Lucky Punch"
+  ],
+  "rolling": [
+    "Der Würfel rollt …",
+    "Rolling…"
+  ],
+  "roll_hint": [
+    "Würfelmultiplikatoren stehen auf dem Bon in eckigen Klammern [ ].",
+    "Die multipliers appear in square brackets [ ] on the receipt."
+  ],
+  "roll_key": [
+    "[ ] = Würfelmultiplikator",
+    "[ ] = die multiplier"
+  ],
+  "wall": [
+    "Prämienwand",
+    "Prize Wall"
+  ],
+  "stubs": [
+    "Prämienmarken",
+    "Prize stubs"
+  ],
+  "clears": [
+    "Runden",
+    "Clears"
+  ],
+  "bosses": [
+    "Bosse",
+    "Bosses"
+  ],
+  "firstloss": [
+    "Trostmarke",
+    "First loss"
+  ],
+  "next_run": [
+    "Gilt ab dem nächsten Durchlauf",
+    "Applies to the next run"
+  ],
+  "need": [
+    "Voraussetzung",
+    "Requires"
+  ],
+  "either": [
+    " oder ",
+    " or "
+  ],
+  "passive": [
+    "Dauerhaft",
+    "Passive"
+  ],
+  "badge": [
+    "Abzeichen",
+    "Badge"
+  ],
+  "wear": [
+    "Ausrüsten",
+    "Equip"
+  ],
+  "unwear": [
+    "Ablegen",
+    "Unequip"
+  ],
+  "equipped": [
+    "Ausgerüstet",
+    "Equipped"
+  ],
+  "fullslots": [
+    "Lege zuerst ein Abzeichen ab.",
+    "Unequip a badge first."
+  ],
+  "owned": [
+    "Freigeschaltet",
+    "Unlocked"
+  ],
+  "unlockprice": [
+    "Freischalten",
+    "Unlock"
+  ],
+  "missing": [
+    "Noch %d bis zum Kauf",
+    "Need %d more to buy"
+  ],
+  "afterprice": [
+    "Danach bleiben %d Marken",
+    "%d stubs left after purchase"
+  ],
+  "tree_guide": [
+    "1 Marke pro Runde. Je nach Stufe gibt es 2 bis 4 extra pro Boss.",
+    "1 stub per round. Bosses add 2 to 4 more based on difficulty."
+  ],
+  "wall_keys": [
+    "Ziehen zum Verschieben   ·   Mausrad zum Zoomen",
+    "Drag to pan   ·   Scroll to zoom"
+  ],
+  "perk_menu": [
+    "Talente",
+    "Skills"
+  ],
+  "perk_title": [
+    "Deine Talente",
+    "Your skills"
+  ],
+  "family": [
+    "Nächstes Los",
+    "Next family"
+  ],
+  "second_keep": [
+    "Zweites Los wählen oder zum Kiosk",
+    "Pick a second ticket or visit the shop"
+  ],
+  "skip_second": [
+    "Zum Kiosk",
+    "Go to shop"
+  ],
+  "trade": [
+    "Tausch bestätigen",
+    "Confirm trade"
+  ],
+  "freshdeal": [
+    "Drehungen zuerst bestätigen oder mit Esc zurücknehmen.",
+    "Commit turns or undo them with Esc first."
+  ],
+  "no_target": [
+    "Wähle zuerst ein passendes Feld und Los.",
+    "Select an eligible spot and ticket first."
+  ],
+  "no_trade": [
+    "Dieses Talent ist gerade gesperrt.",
+    "This skill is currently locked."
+  ],
+  "used_skill": [
+    "Diese Runde schon eingesetzt.",
+    "Already used this round."
+  ],
+  "next_die": [
+    "Wurf",
+    "Roll"
+  ],
+  "prize_count": [
+    "+%d Marken",
+    " +%d stubs"
+  ],
+  "allcost": [
+    "Pfad ab hier · %d Marken",
+    "Path from here · %d stubs"
+  ],
+  "path": [
+    "Pfad",
+    "Path"
+  ],
+  "choose": [
+    "Auswählen",
+    "Select"
+  ],
+  "shop_peek": [
+    "Nächster Kiosk",
+    "Next shop"
+  ],
+  "double_keep": [
+    "Zweites Los",
+    "Second ticket"
+  ],
+  "wall_active": [
+    "Aktive Talente",
+    "Active skills"
+  ],
+  "route_help": [
+    "Pfeile wählen   ·   Eingabe bestätigt",
+    "Arrows select   ·   Enter confirms"
+  ],
+  "fork": [
+    "Wahlbonus",
+    "Branch choice"
+  ],
+  "fork_rule": [
+    "Nur 1 Wahlbonus pro Pfad aktiv",
+    "One active choice per path"
+  ],
+  "tip_aged": [
+    "Goldenes Loch · Nutze ×3 jetzt. Nach dieser Runde verfällt der Bonus.",
+    "Gold hole · Use ×3 this round before the bonus expires."
+  ],
+  "hold_extra": [
+    "Zweites Los · 1 Münze",
+    "Second ticket · 1 coin"
+  ],
+  "play_skills": [
+    "Talente",
+    "Skills"
+  ],
+  "choose_skill": [
+    "Los %d · Feld %s",
+    "Ticket %d · Spot %s"
+  ],
+  "slot_conflict": [
+    "Nur ein Platz frei. Kauf oder Kopie wählen.",
+    "One slot left. Choose purchase or copy."
+  ],
+  "swap_family": [
+    "Familie wechseln",
+    "Switch family"
+  ],
+  "spend_next": [
+    "Für die nächste Lochung",
+    "For the next punch"
+  ],
+  "no_skill": [
+    "Keine verfügbaren Aktionen",
+    "No actions available"
+  ],
+  "skill_confirm": [
+    "Bestätigen",
+    "Confirm"
+  ],
+  "buy_ticket": [
+    "Los · %d",
+    "Ticket · %d"
+  ],
+  "release": [
+    "2. Los abgeben · +1",
+    "Release 2nd · +1"
+  ],
+  "unsafe_second": [
+    "Ziel unsicher. Gib das zweite Los zurück.",
+    "Unsafe deal. Release the second ticket."
+  ],
+  "kept_label": [
+    "BEHALTEN · WEITER",
+    "KEPT · CONTINUE"
+  ],
+  "traced": [
+    "Spuren",
+    "Trace"
+  ],
+  "skill_cash": [
+    "Geld",
+    "Cash"
+  ],
+  "badge_rule": [
+    "Bis zu 2 Abzeichen gleichzeitig",
+    "Equip up to 2 badges"
+  ],
+  "node_price": [
+    "Einzelpreis · %d",
+    "Node price · %d"
+  ],
+  "one_stub": [
+    "+1 Marke",
+    "+1 stub"
+  ],
+  "stubs_one": [
+    "Prämienmarke",
+    "Prize stub"
+  ],
+  "carbon_choice": [
+    "Behalte ein Los gratis. Ein zweites kostet 1 Münze.",
+    "Keep one ticket for free. A second costs 1 coin."
+  ],
+  "double_plan": [
+    "Hebe eine Drehung für die zweite Lochung auf. Dann zählt der Gewinn doppelt.",
+    "Save a rotation for your second punch to double its payout."
+  ],
+  "double_rotate": [
+    "Drehe jetzt ein Los für ×2. Erreichst du damit das Ziel, gibt es 2 Münzen extra.",
+    "Rotate a ticket now for ×2. Hit the target on this punch for 2 extra coins."
+  ],
+  "double_ready": [
+    "×2 aktiv! Erreichst du jetzt das Ziel, gibt es 2 Münzen extra.",
+    "×2 active! Hit the target now for 2 extra coins."
+  ],
+  "market_included": [
+    "davon 2 vom Schwarzmarkt",
+    "includes 2 from the Black Market"
+  ],
+  "market_bonus": [
+    "Schwarzmarkt · 2 Bonusmünzen in der Auszahlung enthalten.",
+    "Black Market · Payout includes 2 bonus coins."
+  ],
+  "curse_last": [
+    "Letzte Runde mit dem verfluchten Los. Bei Erfolg gibt es 2 Münzen extra.",
+    "Last round with the cursed ticket. Win for 2 extra coins."
+  ],
+  "miss_scraps": [
+    "Du hast zu wenig Konfetti.",
+    "You need more scraps."
+  ],
+  "miss_coins": [
+    "Du hast zu wenig Münzen.",
+    "You need more coins."
+  ],
+  "miss_turn": [
+    "Keine freie Drehung übrig.",
+    "No spare rotations left."
+  ],
+  "miss_reroll": [
+    "Nur vor der ersten Lochung möglich.",
+    "Only before the first punch."
+  ],
+  "miss_die": [
+    "Wähle ein Feld, das einen Würfel auslöst.",
+    "Choose a spot that triggers a die."
+  ],
+  "miss_patch": [
+    "Wähle eine frisch gelochte Stelle.",
+    "Select a freshly punched spot."
+  ],
+  "miss_void": [
+    "Wähle eine Niete auf dem passenden Los.",
+    "Select a VOID on the ticket to change."
+  ],
+  "miss_spent": [
+    "Wähle ein Feld, das du noch lochen kannst.",
+    "Pick a spot you can still punch."
+  ],
+  "miss_jam": [
+    "Bei Papierstau kannst du nicht drehen.",
+    "Paper Jam blocks all rotations."
+  ],
+  "levels": [
+    [
+      "Normal",
+      "Schwer",
+      "Profi"
+    ],
+    [
+      "Normal",
+      "Hard",
+      "Expert"
+    ]
+  ],
+  "level_help": [
+    [
+      "16 Runden   ·   2 Bonusmarken pro Boss",
+      "Ziele +15 %   ·   3 Bonusmarken pro Boss",
+      "Ziele +30 %   ·   1 Münze weniger pro Runde   ·   4 Bonusmarken pro Boss"
+    ],
+    [
+      "16 rounds   ·   2 bonus stubs per boss",
+      "Targets +15%   ·   3 bonus stubs per boss",
+      "Targets +30%   ·   1 less coin per round   ·   4 bonus stubs per boss"
+    ]
+  ],
+  "level_lock": [
+    "Sieg auf %s nötig",
+    "Beat %s first"
+  ],
+  "choose_run": [
+    "STUFE UND LOCHER WÄHLEN",
+    "CHOOSE DIFFICULTY AND PUNCH"
+  ],
+  "level_won": [
+    "%s freigeschaltet!",
+    "%s unlocked!"
+  ],
+  "special_short": [
+    [
+      "+1 Drehung pro Runde",
+      "Drehen + Geldtreffer → +1 Münze",
+      "Ein ×5 und drei Nieten"
+    ],
+    [
+      "+1 rotation per round",
+      "Rotate + cash hit → +1 coin",
+      "One ×5 and three VOIDs"
+    ]
+  ],
+  "special_long": [
+    [
+      "Silberlos · Eine Drehung mehr pro Runde. Mehrere Silberlose zählen nur einmal. Papierstau blockiert sie.",
+      "Goldlos · Drehe ein beliebiges Los. Zahlt ein Geldfeld vom Goldlos, gibt es beim Kassieren 1 Münze extra. Einmal pro Runde.",
+      "Fluchlos · Starte mit ×5 und drei Nieten. Du kannst das Los am Rundenende abgeben."
+    ],
+    [
+      "Silver · One extra rotation per round, even with multiple Silver tickets. Paper Jam blocks it.",
+      "Gold · Rotate any ticket and win with cash from Gold. Earn 1 extra coin at cash-out, once per round.",
+      "Cursed · Starts with ×5 and three VOIDs. You can discard this ticket at the end of the round."
+    ]
+  ],
+  "silver_blocked": [
+    "Papierstau · Keine Drehung",
+    "Paper Jam · No rotations"
+  ],
+  "gold_earned": [
+    "+1 Münze beim Kassieren",
+    "+1 coin at cash-out"
+  ],
+  "gold_included": [
+    "davon 1 vom Goldlos",
+    "includes 1 from Gold"
+  ],
+  "gold_ready": [
+    "Goldlos · Diese Lochung bringt beim Kassieren 1 Münze extra.",
+    "Gold · This punch earns 1 extra coin at cash-out."
+  ],
+  "pro_reward": [
+    "Profi · Du erhältst 2 Münzen plus 1 pro übriger Lochung.",
+    "Expert · Earn 2 coins plus 1 per unused punch."
+  ],
+  "curse_left": [
+    "×5 verfügbar   ·   Nieten übrig %d",
+    "×5 available   ·   VOIDs left %d"
+  ],
+  "curse_spent": [
+    "×5 verbraucht   ·   Nieten übrig %d",
+    "×5 spent   ·   VOIDs left %d"
+  ],
+  "gold_spent": [
+    "Kein Geldfeld mehr übrig",
+    "No cash spots left"
+  ]
+}
