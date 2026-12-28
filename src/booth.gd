@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Skill = preload("res://src/prizes.gd").Skill
+var version_label := "v" + str(ProjectSettings.get_setting("application/config/version"))
 
 var fx = preload("res://src/punch_fx.gd").new()
 var alley = preload("res://src/alley.gd").new()
@@ -174,6 +175,8 @@ func home():
 	button("help",c.t("help"),488,y+130,161,33)
 	button("settings",c.t("settings"),311,y+170,227,33)
 	button("lang","DE / EN" if not c.lang else "EN / DE",555,y+170,94,33)
+	box(872,503,76,26,INK,5)
+	label(version_label,910,516,16,CREAM,BODY,68)
 
 func bulb(x,y,i):
 	circle(x,y+1,5,Color("681710"))
@@ -1127,6 +1130,7 @@ func overlay():
 			button("reset_intro",c.t("reset_intro"),289,349,382,38,GREEN,21)
 			button("back",c.t("back"),380,408,200,38,RED,22)
 		"help":
+			label(version_label,735,435,16,INK,BODY,100)
 			label(c.t("help"),480,100,32,RED,LOGO)
 			for i in 9:
 				var y = 153+i*28

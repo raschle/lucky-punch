@@ -2,6 +2,28 @@
 
 [Spielanleitung](README.md) · [Preise und Effekte / Prices and effects](docs/prizes.md) · [Balance-Tests](docs/balancing.md)
 
+## 2026-12-28 · v1.1.0 · Locher, Schwarzmarkt und Bosse / Punches, Black Market and bosses
+
+### Deutsch
+
+- **Locher freischalten** – Der Handlocher ist von Anfang an verfügbar. Triff mit einer Lochung dein Ziel und das Feld direkt rechts daneben, um den Bürolocher freizuschalten. Triff danach mit einer weiteren Lochung mindestens fünf verschiedene Positionen für den Sternlocher. Beide können in derselben Runde, aber nur mit getrennten Lochungen freigeschaltet werden. Frühes Kassieren im Training reicht nicht mehr aus. Bereits freigeschaltete Locher bleiben erhalten.
+- **Locherwahl** – Eine Meldung erklärt, wodurch du den Locher freigeschaltet hast und wann du ihn wählen kannst. Die Bedingungen bleiben in der Auswahl sichtbar. Die Texte erklären, welche Felder die erste und die zweite Lochung treffen. Die Anzahl der Lochungen und Drehungen steht neben dem jeweiligen Locher.
+- **Schwarzmarkt** – Alle fünf Angebote kennzeichnen den Vorteil grün mit Plus und den Nachteil schwarz mit Minus. Die Karten erklären die Dauer. Beim Doppelten Spiel hast du diese Runde eine Drehung weniger. Drehst du zwischen der ersten und zweiten Lochung ein Los, zahlt die zweite Lochung doppelt. Erreichst du damit erstmals das Ziel, erhältst du zwei Bonusmünzen.
+- **Zeitmaschine** – Du kannst in dieser Runde eine Lochung zurücknehmen, auch die letzte. Der Hinweis nennt jetzt den korrekten Preis von zwei Münzen. Der Preis bleibt auch bei Nichtbenutzung bezahlt. Die Taste zum Behalten der Lochung ist als `[Enter]` lesbar.
+- **Krone und Bank** – Ein goldenes Abzeichen zeigt den aktiven Kronenfaktor bis zum Rundenende. Beim Bankboss markieren ½-Symbole die vier Ecken auf allen drei Losen. Talenthinweise stehen dort rechts oben. Die Gewinnberechnung bleibt unverändert.
+- **Boss-Siege** – Nach der Auszahlung erscheint bei allen vier Bossen eine Siegesanimation mit Schauplatz, Feuerwerk, Bossnamen und Stempelton. Klick, Enter, Leertaste oder Esc überspringen sie. Bei ausgeschalteten Animationen entfällt sie.
+- **Version und Builds** – Hauptmenü und Hilfe zeigen die Versionsnummer aus `project.godot`. Die Release-Builds für Linux, Windows und Web sowie das Website-ZIP wurden neu erstellt. Die Godot-Tests prüfen die Freischaltreihenfolge, das Training und die Siegesanimationen.
+
+### English
+
+- **Punch unlocks** – Start with the Standard punch. Hit your target and its immediate right neighbor in one punch to unlock the Office Punch. Hit at least five distinct positions in a later punch to unlock the Star Punch. Both can unlock in the same round, but each requires a separate punch. Cashing out early in practice no longer unlocks a tool. Existing unlocks carry over.
+- **Tool selection** – A message explains what earned each unlock and when the tool becomes available. The selection screen keeps the requirements visible, explains the first and second punches separately and lists punches and turns beside each tool.
+- **Black Market** – All five deals show a green plus for the benefit and a black minus for the drawback, with details on duration. Double Stakes costs one turn this round. Rotate a ticket between punches one and two to double the second payout. Reach the target for the first time on that punch to earn two extra coins.
+- **Time Machine** – Undo one punch this round, including the last. The prompt now shows the correct two-coin cost, paid even if you never rewind. The Keep punch button displays `[Enter]` correctly.
+- **Crowns and the House** – A gold badge shows the active crown multiplier until the round ends. All three tickets show ½ markers on their four corners during the House fight. Skill markers move to the upper right on those spots. Payout calculations are unchanged.
+- **Boss victories** – After payout, each boss gets a victory animation with the venue, fireworks, boss name and stamp sound. Click or press Enter, Space or Esc to skip it. Turning animations off skips it automatically.
+- **Version and builds** – The main menu and help screen display the version from `project.godot`. Rebuilt the Linux, Windows and Web releases and the website ZIP. Godot tests cover unlock order, practice and boss victories.
+
 ## 2026-12-27 · Sonderlose und Stufen / Special tickets and difficulty
 
 - [Silberlos, Goldlos und Fluchlos](docs/sonderlose.png) erscheinen vor Bossen auf freien Plätzen und gelegentlich im Kiosk. Behalten, Kopieren und der zweite Platz durch Durchschlag berücksichtigen diese Lose. Silber und Gold wirken höchstens einmal pro Runde.
