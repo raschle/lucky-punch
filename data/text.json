@@ -23,84 +23,82 @@
     "Einschlagen",
     "Take deal"
   ],
+  "market_benefit": [
+    "+ VORTEIL",
+    "+ BENEFIT"
+  ],
+  "market_drawback": [
+    "− NACHTEIL",
+    "− DRAWBACK"
+  ],
   "trade_double": [
     [
       "Doppeltes Spiel",
-      "2. Lochung mit Drehung ×2",
-      "Du hast eine Drehung",
-      "weniger als sonst.",
-      "Drehe vor der zweiten Lochung. Erreichst du damit erstmals das Ziel, gibt es 2 Münzen extra."
+      "Drehe nach der 1. Lochung ein Los.\nDie 2. Lochung zahlt dann doppelt.",
+      "In dieser Runde hast du\neine Drehung weniger.",
+      "Erreichst du mit der verdoppelten 2. Lochung erstmals das Ziel, bekommst du 2 Münzen extra."
     ],
     [
       "Double Stakes",
-      "Rotate for ×2 on punch 2",
-      "You have one fewer",
-      "rotation this round.",
-      "Rotate before your second punch. Reach the target for the first time on that punch for 2 extra coins."
+      "Rotate a ticket after punch 1\nto double the payout on punch 2.",
+      "You have one fewer rotation\nthis round.",
+      "Reach the target for the first time on that doubled second punch to earn 2 extra coins."
     ]
   ],
   "trade_blind": [
     [
       "Blindflug",
-      "Sofort +3 Münzen",
-      "Das rechte Los bleibt bis zur",
-      "ersten Lochung verdeckt.",
+      "Du bekommst sofort\n3 Münzen.",
+      "Bis zur ersten Lochung siehst\ndu das rechte Los nicht.",
       "Bon und Talente sind erst nach der ersten Lochung verfügbar."
     ],
     [
       "Flying Blind",
-      "Gain 3 coins now",
-      "The right ticket stays hidden",
-      "until your first punch.",
+      "You get 3 coins\nimmediately.",
+      "The right ticket stays hidden\nuntil your first punch.",
       "Your receipt and talents become available after the first punch."
     ]
   ],
   "trade_fake": [
     [
       "Falschgeld",
-      "Jeder Geldbetrag +$8",
-      "Zwei Geldfelder werden",
-      "zu Nieten.",
+      "Jedes Geldfeld ist diese Runde\n8 Dollar mehr wert.",
+      "Zwei Geldfelder werden\nfür diese Runde zu Nieten.",
       "Die Aufdrucke gelten für diese Runde. Der Bonus steht direkt auf den Losen."
     ],
     [
       "Funny Money",
-      "Add $8 to every cash spot",
-      "Two cash spots",
-      "become VOIDs.",
+      "Each cash spot is worth\n$8 more this round.",
+      "Two cash spots become\nVOIDs for this round.",
       "Temporary values are printed directly on the tickets for this round."
     ]
   ],
   "trade_time": [
     [
       "Zeitmaschine",
-      "Eine Lochung zurücknehmen",
-      "Kostet jetzt 2 Münzen.",
-      "Gilt auch beim letzten Zug.",
-      "Entscheide nach jeder Lochung. Einmal zurückspulen, der gleiche Wurf bleibt gleich."
+      "Du kannst in dieser Runde eine\nLochung rückgängig machen.",
+      "Du zahlst sofort 2 Münzen,\nauch wenn du nie zurückspulst.",
+      "Entscheide nach jeder Lochung, auch der letzten. Bei derselben Lochung bleibt der Würfelwurf gleich."
     ],
     [
       "Time Machine",
-      "Undo one punch",
-      "Pay 2 coins now.",
-      "Works on your last turn too.",
-      "Decide after each punch. Rewind once. Replaying the same punch keeps its roll."
+      "You can undo one punch\nthis round, even your last.",
+      "Pay 2 coins now, even if\nyou never rewind.",
+      "Decide after each punch. Replaying the same punch keeps the same die roll."
     ]
   ],
   "trade_curse": [
     [
       "Verfluchtes Los",
-      "Links ein ×4 für diese Runde",
-      "Du musst das linke Los",
-      "drei Runden lang spielen.",
-      "Ein Geldfeld links wird zum ×4. Schaffst du alle drei Runden, gibt es 2 Münzen extra."
+      "Ein Geldfeld auf dem linken Los\nwird für diese Runde zum ×4.",
+      "Du musst das linke Los auch in\nden nächsten 2 Runden spielen.",
+      "Schaffst du diese und die nächsten 2 Runden, bekommst du 2 Münzen extra."
     ],
     [
       "Cursed Ticket",
-      "One ×4 on the left this round",
-      "Play the left ticket",
-      "for three rounds.",
-      "One cash spot on the left becomes ×4. Clear all three rounds for 2 extra coins."
+      "One cash spot on the left ticket\nbecomes ×4 for this round.",
+      "You must keep the left ticket\nfor the next 2 rounds too.",
+      "Clear this round and the next 2 rounds to earn 2 extra coins."
     ]
   ],
   "curse_keep": [
@@ -124,8 +122,8 @@
     "Flying Blind   ·   $???"
   ],
   "accept_hit": [
-    "Lochung behalten  [↵]",
-    "Keep punch  [↵]"
+    "Lochung behalten  [Enter]",
+    "Keep punch  [Enter]"
   ],
   "rewind": [
     "Zurückspulen  [R]",
@@ -136,8 +134,8 @@
     "Keeping this punch ends your run."
   ],
   "rewind_hint": [
-    "Du kannst genau eine Lochung zurücknehmen. Die vier Münzen bleiben bezahlt.",
-    "You can undo one punch. The four coins stay spent."
+    "Du kannst genau eine Lochung zurücknehmen. Die 2 Münzen bekommst du nicht zurück.",
+    "You can undo one punch. The 2 coins stay spent."
   ],
   "new_receipt": [
     "Neuer Bonrekord · $%d",
@@ -282,6 +280,10 @@
   "skip_count": [
     "Klick oder Leertaste zum Überspringen",
     "Click or press Space to skip"
+  ],
+  "boss_defeated": [
+    "BOSS BESIEGT!",
+    "BOSS DEFEATED!"
   ],
   "goal_hit": [
     "ZIEL ERREICHT!",
@@ -607,27 +609,47 @@
   ],
   "toolinfo": [
     [
-      "Ein Feld · 3 Lochungen · 2 Drehungen",
-      "Ab Lochung 2 auch rechts · 2 Lochungen · 2 Drehungen",
-      "Ab Lochung 2 auch diagonal · 2 Lochungen · 1 Drehung"
+      "Jede Lochung trifft nur das gewählte Feld.",
+      "Die erste Lochung trifft nur dein Ziel. Die zweite trifft auch das Feld rechts daneben.",
+      "Die erste Lochung trifft nur dein Ziel. Die zweite trifft auch alle diagonalen Nachbarn."
     ],
     [
-      "One spot · 3 punches · 2 turns",
-      "Hits right from punch 2 · 2 punches · 2 turns",
-      "Hits diagonals from punch 2 · 2 punches · 1 turn"
+      "Each punch hits only the selected spot.",
+      "Punch 1 hits only the selected spot. Punch 2 also hits the spot to its right.",
+      "Punch 1 hits only the selected spot. Punch 2 also hits all diagonal neighbors."
     ]
+  ],
+  "tool_turn": [
+    "1 Drehung",
+    "1 turn"
   ],
   "locks": [
     [
       "",
-      "Kassiere, solange du noch lochen kannst.",
-      "Loche fünf Felder auf einmal."
+      "Triff mit einer Lochung auch das Feld direkt rechts neben deinem Ziel.",
+      "Schalte den Bürolocher frei. Triff danach mit einer Lochung mindestens 5 Felder."
     ],
     [
       "",
-      "Finish a round with a punch left.",
-      "Hit five spots in one punch."
+      "Hit your target and the spot directly to its right in one punch.",
+      "Unlock the Office Punch first. Then hit at least 5 spots in a single punch."
     ]
+  ],
+  "unlock_goal": [
+    "Zum Freischalten",
+    "To unlock"
+  ],
+  "office_earned": [
+    "Du hast mit einer Lochung auch das Feld direkt rechts daneben getroffen.",
+    "You hit your target and the spot directly to its right in one punch."
+  ],
+  "star_earned": [
+    "Du hast mit einer Lochung %d verschiedene Positionen getroffen.",
+    "You hit %d different positions in a single punch."
+  ],
+  "tool_available": [
+    "Ab deinem nächsten Spiel in der Locherwahl verfügbar.",
+    "Available when you choose a punch for your next game."
   ],
   "unlock": [
     "Freigeschaltet",

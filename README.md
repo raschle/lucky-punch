@@ -125,8 +125,8 @@ Angebote, Käufe und Ausrüstung werden automatisch gespeichert.
 | Werkzeug | Wirkung | Freischaltung |
 |---|---|---|
 | Handlocher | Ein Feld, 3 Lochungen, 2 Drehungen | Von Anfang an |
-| Bürolocher | Ab der zweiten Lochung zusätzlich rechts, 2 Lochungen, 2 Drehungen | Kassieren, solange du noch lochen kannst |
-| Sternlocher | Ab der zweiten Lochung zusätzlich diagonal, 2 Lochungen, 1 Drehung | Mindestens fünf Felder auf einmal lochen |
+| Bürolocher | Ab der zweiten Lochung zusätzlich rechts, 2 Lochungen, 2 Drehungen | Triff mit einer Lochung auch das Feld direkt rechts neben deinem Ziel. |
+| Sternlocher | Ab der zweiten Lochung zusätzlich diagonal, 2 Lochungen, 1 Drehung | Schalte zuerst den Bürolocher frei. Triff danach mit einer Lochung mindestens fünf verschiedene Felder. |
 
 | Taste | Aktion |
 |---|---|
@@ -158,7 +158,7 @@ The left column shows your upgrades. Gold dots indicate active effects. Spent on
 
 Loaded Die turns every 1 into a 4. Dice briefly show their multipliers on the tickets. The receipt (B) puts rolled multipliers in square brackets even with animations off.
 
-Finish a round with a spare punch to unlock the Office Punch. Hit five spots in one press to unlock the Star Punch. The tutorial and campaign share a save slot. Settings and tool unlocks persist separately. The campaign shop opens after you keep a ticket. Choose from three offers, buy the displayed ticket for 2 coins, or continue without spending. The first reroll costs 1 coin and the price increases by 1 each time during a visit. A purchased ticket stays reserved. The first three bosses each award a free upgrade before shopping. From the second punch each round, Office Punch also hits the spot on the right and Star Punch hits diagonals. Golden Stamp doubles the first winning spot. One Punch triples just the selected spot on your last punch.
+Hit your target and the spot directly to its right in one punch to unlock the Office Punch. Hit at least five distinct spots in a later punch to unlock the Star Punch. The tutorial and campaign share a save slot. Settings and tool unlocks persist separately. The campaign shop opens after you keep a ticket. Choose from three offers, buy the displayed ticket for 2 coins, or continue without spending. The first reroll costs 1 coin and the price increases by 1 each time during a visit. A purchased ticket stays reserved. The first three bosses each award a free upgrade before shopping. From the second punch each round, Office Punch also hits the spot on the right and Star Punch hits diagonals. Golden Stamp doubles the first winning spot. One Punch triples just the selected spot on your last punch.
 
 Press **G** in play to inspect your six slots. Upgrades cost 3, 5 or 8 coins. At capacity, select and confirm which effect to replace. If buying and copying fix both fresh tickets, the game checks for a safe route with up to one turn. Remove the copy or adjust your loadout if the check fails. Offers, purchases and gear are saved automatically. The tutorial skips the shop.
 

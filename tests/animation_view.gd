@@ -40,6 +40,31 @@ func run():
 		scene.motion = true
 		scene.action("face_boss")
 		assert(scene.screen=="")
+		scene.motion = true
+		g.s.goal = 1
+		if i%2:
+			g.s.left = 1
+			g.s.board = []
+			for j in 3: g.s.board.append([5,5,5,5,5,5,5,5,5])
+			scene.action("punch")
+			assert(scene.timer>0)
+			scene._process(scene.timer)
+		else:
+			g.s.score = 10
+			scene.action("collect")
+		assert(scene.victory_timer==scene.VICTORY_TIME)
+		var cleared = g.s.duplicate(true)
+		scene._process(0.86)
+		scene.lang = i%2
+		await snap("victory%d"%i)
+		assert(scene.targets.is_empty())
+		if i==3:
+			var skip = InputEventKey.new()
+			skip.pressed = true
+			skip.keycode = KEY_ENTER
+			scene._input(skip)
+		else: scene._process(1.1)
+		assert(scene.victory_timer==0 and g.s==cleared)
 	scene._process(1)
 	scene.lang = 0
 	g.start(0,42)

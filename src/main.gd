@@ -37,6 +37,8 @@ var payout = preload("res://src/payout.gd").new()
 const ROLL_TIME := 0.62
 const REVEAL_TIME := 0.55
 const GOLD_TIME := 0.72
+const VICTORY_TIME := 1.85
+var victory_timer := 0.0
 var gold_timer := 0.0
 var timer := 0.0
 var spin := 0.0
@@ -122,10 +124,8 @@ func set_language(index:int):
 func t(key):
 	return words[key][lang]
 
-func notice():
-	var names = []
-	for i in notices: names.append(t("tools")[i])
-	return " + ".join(names)
+func showing_unlock():
+	return not notices.is_empty() and screen=="" and timer<=0 and victory_timer<=0
 
 func _draw():
 	targets.clear()
@@ -142,6 +142,14 @@ func _process(delta):
 				player.effect(["snap","stamp","spin","chips"][int(game.s.round)/4],volume)
 		intro_time += delta
 		queue_redraw()
+	if victory_timer>0 and timer<=0:
+		var elapsed = VICTORY_TIME-victory_timer
+		if elapsed<0.48 and elapsed+delta>=0.48:
+			player.effect("stamp",volume)
+		victory_timer = maxf(0,victory_timer-delta)
+		queue_redraw()
+		return
+	if showing_unlock(): return
 	if award_time>0 and timer<=0 and screen=="":
 		award_time = maxf(0,award_time-delta)
 		queue_redraw()
@@ -190,6 +198,11 @@ func _input(event):
 	if screen=="wall" and wall.input_event(self,event): return
 	var click = event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT
 	var skip_key = event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER,KEY_KP_ENTER]
+	if victory_timer>0 and timer<=0:
+		if click or skip_key or (event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE):
+			victory_timer = 0
+			queue_redraw()
+		return
 	if timer>0 and (click or skip_key):
 		timer = 0
 		queue_redraw()
@@ -210,6 +223,9 @@ func _input(event):
 		queue_redraw()
 
 func keypress(key):
+	if showing_unlock():
+		if key in [KEY_ENTER,KEY_KP_ENTER,KEY_SPACE,KEY_ESCAPE]: action("dismiss_unlock")
+		return
 	if key==KEY_L:
 		action("lang")
 		return
@@ -296,17 +312,26 @@ func unlock(i):
 	if not unlocked[i]:
 		unlocked[i] = true
 		notices.append(i)
+		targets.clear()
 		if persistent: Storage.save_file("tools.json",{"tools":unlocked})
 
 func commit_hit(punched):
-	if punched and game.s.history[-1].hits.size()>=5: unlock(2)
+	if punched:
+		var hits = game.s.history[-1].hits
+		var pos = int(game.s.last)
+		if unlocked[1]:
+			if hits.size()>=5: unlock(2)
+		elif pos%3!=2 and pos+1 in hits:
+			unlock(1)
 	records.record(game.s,punched)
+	if motion and game.boss() and game.s.phase in ["keep","won"]:
+		victory_timer = VICTORY_TIME
+		targets.clear()
 	if motion and game.s.phase=="keep": gold_timer = GOLD_TIME
-	if game.s.phase in ["keep","won"] and game.s.left>0: unlock(1)
 	save_run()
 
 func action(id:String):
-	if not id or timer>0 or spin>0: return
+	if not id or timer>0 or victory_timer>0 or spin>0: return
 	if id=="confirm":
 		id = pending
 	elif running and id in ["training","tool0","tool1","tool2"]:
@@ -324,6 +349,10 @@ func action(id:String):
 	if game.blind() and id in ["receipt","skills"]: return
 	if screen=="boss_intro" and id not in ["face_boss","lang","menu"]: return
 	match id:
+		"dismiss_unlock":
+			notices.clear()
+			targets.clear()
+			hover = ""
 		"trade0","trade1","trade2":
 			if screen!="market" or i>=game.s.market.size(): return
 			trade_choice = i

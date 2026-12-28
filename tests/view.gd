@@ -12,10 +12,13 @@ func run():
 	scene = load("res://main.tscn").instantiate()
 	scene.persistent = false
 	root.add_child(scene)
+	scene.unlocked = [true,false,false]
 	await capture("home")
 	for id in ["settings","motion","back","new","tool0","lang","receipt","back","menu","training","confirm","punch","collect","keep2","right1","punch","collect","menu","help"]:
 		scene.action(id)
 		await capture(id)
+		if id=="collect" and scene.game.s.round==0:
+			assert(scene.game.s.left==1 and not scene.unlocked[1])
 		if id=="keep2":
 			assert(scene.booth.lesson.turn=="right1")
 			scene.action("lang")
@@ -27,7 +30,7 @@ func run():
 			await capture("tutorial-hit")
 			scene.action("lang")
 		if id in ["punch","collect"] and scene.game.s.round==0: await capture("bonus-"+id)
-	assert(scene.unlocked[1])
+	assert(not scene.unlocked[1])
 	# The abandoned campaign dealt three tickets before the tutorial.
 	var initial_tickets = scene.records.totals.tickets
 	assert(initial_tickets==3 and scene.records.totals.punches==0)

@@ -211,10 +211,20 @@ func paint(controller):
 	c = controller
 	g = c.game
 	s = g.s
+	if c.victory_timer>0 and c.timer<=0:
+		venues.victory(self,c.VICTORY_TIME-c.victory_timer)
+		c.draw_texture(grain,Vector2.ZERO)
+		c = null
+		return
 	for y in 4:
 		for x in 10:
 			patch(x*100,y*150,100,150,4,278,57,143)
 	if not c.screen or c.screen=="shop": venue_details()
+	if c.showing_unlock():
+		unlock_panel()
+		c.draw_texture(grain,Vector2.ZERO)
+		c = null
+		return
 	if c.screen or (s.phase in ["won","lost"] and c.timer<=0):
 		if c.screen=="market": alley.draw(self)
 		elif c.screen=="boss_intro": venues.introduction(self)
@@ -291,7 +301,6 @@ func paint(controller):
 		button("lastbon",c.t("lastbon"),391,493,178,30)
 		if not s.tutorial:
 			label(c.t("one_stub") if s.get("earned",0)==1 else c.t("prize_count")%s.get("earned",0),207,508,18,GOLD,HEAD,284)
-		if c.notice(): label(c.t("unlock")+"  "+c.notice(),735,508,16,GOLD,HEAD,312)
 	else:
 		footer()
 	if s.has("review") and c.timer<=0: alley.review(self)
@@ -308,11 +317,17 @@ func displayed_score():
 
 func header():
 	# Small ticket emblem and sign-painted wordmark.
-	c.draw_set_transform(Vector2(46,38),-0.28)
-	box(-29,-19,58,38,CREAM,3)
-	c.draw_rect(Rect2(-23,-14,46,28),RED,false,1)
-	for side in [-29,29]: circle(side,0,5,Color("063438"))
-	star(0,0,14,INK)
+	if s.power>1:
+		box(14,6,64,66,INK,9)
+		box(17,9,58,60,GOLD,7)
+		symbol("crown",46,29)
+		label("×%d"%s.power,46,55,23,INK,HEAD,52)
+	else:
+		c.draw_set_transform(Vector2(46,38),-0.28)
+		box(-29,-19,58,38,CREAM,3)
+		c.draw_rect(Rect2(-23,-14,46,28),RED,false,1)
+		for side in [-29,29]: circle(side,0,5,Color("063438"))
+		star(0,0,14,INK)
 	c.draw_set_transform(Vector2.ZERO)
 	var wordmark = c.t("window_title").to_upper()
 	var first = wordmark.trim_suffix(c.t("title"))
@@ -363,7 +378,6 @@ func header():
 		detail += " · "+c.t(("charged" if s.tool==1 else "charged_star") if ready else "charging")
 	if s.has("deal"): detail = c.t("trade_"+s.deal)[0]+"   ·   "+detail
 	elif s.has("lock_until"): detail = c.t("trade_curse")[0]+"   ·   "+detail
-	if s.power>1: detail += "   ×%d"%s.power
 	label(detail,732,32,14,GOLD,HEAD,230)
 	rect(619,42,226,1,CREAM)
 	for i in 2:
@@ -558,17 +572,19 @@ func ticket(i,x,y,keeping):
 			var mark = field_mark(i,p,v,line)
 			if mark: mark_label(cx+16,cy+24,mark)
 		if not g.blind() and not keeping and c.spin<=0 and c.timer==0 and not s.tutorial:
-			if i==2 and g.boss()=="house" and p in [0,2,6,8]:
+			var bank_corner = g.boss()=="house" and p in [0,2,6,8]
+			if bank_corner:
 				circle(cx-19,cy-18,11,INK)
 				circle(cx-19,cy-18,9,RED)
 				label("½",cx-19,cy-18,15,CREAM)
-			if i==0 and g.has(Skill.TRACE) and s.get("trace",[]).has(p): circle(cx-19,cy-20,5,RED)
+			var skill_x = cx+19 if bank_corner else cx-19
+			if i==0 and g.has(Skill.TRACE) and s.get("trace",[]).has(p): circle(skill_x,cy-20,5,RED)
 			if i==1 and (g.has(Skill.CASH_PAIR) or g.has(Skill.FINDER)):
 				var money = cards.filter(func(card): return str(card[p]).is_valid_float()).size()
 				var hole_match = money>0 and cards.any(func(card): return str(card[p]) in ["bonus","aged"])
 				if (g.has(Skill.CASH_PAIR) and money>=2) or (g.has(Skill.FINDER) and hole_match):
-					star(cx-19,cy-20,9,INK)
-					star(cx-19,cy-20,7,GOLD)
+					star(skill_x,cy-20,9,INK)
+					star(skill_x,cy-20,7,GOLD)
 		if step and p==step.pos and (not step.tickets or i in step.tickets or -1 in step.tickets):
 			pulse_source(cx,cy)
 		elif step and step.pos<9:
@@ -927,9 +943,24 @@ func footer():
 			hint = c.t("curse_last")
 	if not c.timer and not g.blind() and g.gold_hit(preview): hint = c.t("gold_ready")
 	if gear_hint: hint = gear_hint
-	elif c.notice() and not tip(): hint = c.t("unlock")+"  "+c.notice()
 	rect(0,506,960,34,Color(0.01,0.09,0.1,0.67))
 	label(hint,480,522,16,GOLD if s.score>=s.goal else CREAM,BODY,924)
+
+func unlock_panel():
+	var y = 270-42*(c.notices.size()-1)
+	box(174,y-139,612,296+84*(c.notices.size()-1),INK,14)
+	box(179,y-134,602,286+84*(c.notices.size()-1),GOLD,10)
+	box(185,y-128,590,274+84*(c.notices.size()-1),CREAM,7)
+	for side in [-1,1]: star(480+side*225,y-91,18)
+	label(c.t("unlock").to_upper(),480,y-92,36,GREEN,LOGO,400)
+	for i in c.notices:
+		stripes(221,y-61,518,RED)
+		label(c.t("tools")[i],480,y-33,29,RED,LOGO)
+		var reason = c.t("office_earned") if i==1 else c.t("star_earned")%s.history[-1].hits.size()
+		label(reason,480,y+1,19,INK,BODY,550)
+		y += 84
+	label(c.t("tool_available"),480,y-32,17,GREEN,BODY,550)
+	button("dismiss_unlock",c.t("proceed")+"  [Enter]",360,y-6,240,46,GREEN,21)
 
 func panel():
 	burst()
@@ -1067,19 +1098,25 @@ func overlay():
 			label(c.t("level_help")[c.difficulty],480,178,16,GREEN,BODY,605)
 			stripes(188,194,584,RED)
 			for i in 3:
-				var y = 205+i*66
+				var y = [202,261,340][i]
 				for p in 9:
 					var filled = p==4 or (i==1 and p==5) or (i==2 and p%2==0)
-					var pos = Vector2(215+p%3*14,y+12+p/3*14)
+					var pos = Vector2(215+p%3*14,y+4+p/3*14)
 					circle(pos.x,pos.y,5,INK if filled else Color("d8bc96"))
 					if filled: circle(pos.x,pos.y,3,RED)
 				if c.unlocked[i]:
 					button("tool"+str(i),c.t("tools")[i],342,y,276,36,RED,21)
+					var turns = g.campaign.turns[i]
+					label("%d "%g.campaign.presses[i]+c.t("presses"),697,y+9,15,INK,BODY,133)
+					label(c.t("tool_turn") if turns==1 else "%d "%turns+c.t("turns"),697,y+27,15,INK,BODY,133)
 				else:
 					label(c.t("tools")[i],480,y+17,21,INK)
-				label(c.t("toolinfo" if c.unlocked[i] else "locks")[i],480,y+49,15,INK,BODY,425)
-			if c.running: label(c.t("overwrite"),480,408,14,RED)
-			button("menu",c.t("back"),380,425,200,32)
+				label(c.t("toolinfo")[i],480,y+48,15,INK,BODY,600)
+				if i>0:
+					var status = c.t("unlock" if c.unlocked[i] else "unlock_goal")
+					label(status+"  ·  "+c.t("locks")[i],480,y+66,15,GREEN if c.unlocked[i] else RED,BODY,600)
+			if c.running: label(c.t("overwrite"),480,461,14,RED)
+			button("menu",c.t("back"),380,421,200,28)
 		"settings":
 			label(c.t("settings"),480,100,35,RED,LOGO)
 			for i in 4:
@@ -1153,12 +1190,9 @@ func practice_complete():
 		circle(x-75,243,25,INK)
 		circle(x-75,243,22,GREEN)
 		c.draw_polyline(PackedVector2Array([Vector2(x-87,243),Vector2(x-78,252),Vector2(x-62,233)]),CREAM,5,true)
-	if c.notice():
-		label(c.t("unlock")+"  "+c.notice(),480,320,18,GREEN,HEAD,570)
-	else:
-		star(480,322,10)
-		stripes(374,323,83,RED)
-		stripes(503,323,83,RED)
+	star(480,322,10)
+	stripes(374,323,83,RED)
+	stripes(503,323,83,RED)
 	label(c.t("practice_next"),480,362,18,INK,BODY,595)
 	button("menu",c.t("practice_menu"),318,395,324,50,RED,24)
 	button("lang","EN" if c.lang==0 else "DE",727,86,49,27)
@@ -1174,7 +1208,6 @@ func results():
 	label(result_level+"%s %02d    ·    $%d / $%d"%[c.t("round"),g.number(),s.score,s.goal],480,155,24,INK,HEAD,570)
 	if s.phase=="lost": label(c.t("short")%(s.goal-s.score),480,193,21,RED)
 	elif s.has("new_level"): label(c.t("level_won")%c.t("levels")[s.new_level],480,193,22,GREEN)
-	elif c.notice(): label(c.t("unlock")+"  "+c.notice(),480,193,21,GREEN)
 	if not s.tutorial:
 		var clears = s.round+int(s.phase=="won")
 		var total = int(s.get("earned",0))

@@ -283,7 +283,7 @@ Starting equipment changes the action the player performs. The first three tools
 
 ### How equipment is discovered
 
-Start with Standard. Unlock Office Punch by clearing a round with one punch to spare. Unlock Star Punch by reaching five distinct positions in one chain. Later tools can come from boss challenges and the Prize Wall.
+Start with Standard. Unlock Office Punch by hitting the selected cell and its immediate right neighbor in one punch. Then unlock Star Punch by reaching at least five distinct positions in a later punch. Later tools can come from boss challenges and the Prize Wall.
 
 ### Show the footprint
 

@@ -52,18 +52,23 @@ func draw(b):
 		b.box(x-131,y,262,220,tone,6)
 		for side in [-1,1]:
 			for j in 15: b.circle(x+side*131,y+7+15*j,3,NIGHT)
-		b.circle(x,y+40,32,NIGHT)
-		b.circle(x,y+40,28,EDGE)
-		b.label({"double":"×2","blind":"?","fake":"$","time":"↶","curse":"×4"}[key],x,y+40,35,PINK,b.LOGO,49)
-		for side in [-1,1]: b.star(x+side*84,y+40,11,b.RED)
-		b.label(words[0],x,y+94,27,b.INK,b.LOGO,242)
-		b.stripes(x-108,y+116,216,b.RED)
-		b.label(words[1],x,y+140,19,b.GREEN,b.HEAD,240)
-		b.label(words[2],x,y+167,17,b.INK,b.BODY,240)
-		b.label(words[3],x,y+191,17,b.INK,b.BODY,240)
+		b.circle(x-97,y+31,22,NIGHT)
+		b.circle(x-97,y+31,19,EDGE)
+		b.label({"double":"×2","blind":"?","fake":"$","time":"↶","curse":"×4"}[key],x-97,y+31,24,PINK,b.LOGO,35)
+		b.label(words[0],x+21,y+31,25,b.INK,b.LOGO,186)
+		b.stripes(x-108,y+60,216,b.RED)
+		for section in 2:
+			var color = b.GREEN if section==0 else b.INK
+			var top = y+78+75*section
+			var heading = c.t("market_benefit" if section==0 else "market_drawback")
+			b.box(x-58,top-11,116,22,color,4)
+			b.label(heading,x,top,15,Color.WHITE)
+			var lines = words[section+1].split("\n")
+			for j in lines.size():
+				b.label(lines[j],x,top+24+j*20,17,color,b.BODY,238)
 		b.target(target,x-132,y,264,220)
 	b.rect(0,419,960,121,NIGHT)
-	b.label(c.t("market_tip") if c.trade_choice<0 else c.t("trade_"+s.market[c.trade_choice].id)[4],480,440,17,b.CREAM,b.BODY,900)
+	b.label(c.t("market_tip") if c.trade_choice<0 else c.t("trade_"+s.market[c.trade_choice].id)[3],480,440,17,b.CREAM,b.BODY,900)
 	b.button("leave_market",c.t("market_skip"),195,467,260,47,EDGE,22)
 	if c.trade_choice>=0: b.button("take_trade",c.t("market_take"),505,467,260,47,b.GREEN,22)
 	else: b.label(c.t("market_pick"),635,490,21,MINT)

@@ -259,3 +259,38 @@ func introduction(booth):
 	b.button("face_boss",c.t("boss_go"),453,366,221,47,b.GREEN,24)
 	b.button("lang","EN" if not c.lang else "DE",866,13,72,30,b.INK,16)
 	b = null
+
+func victory(booth,elapsed):
+	landscape(booth,true)
+	b = booth
+	var c = b.c
+	for i in 4:
+		var age = (elapsed-0.48-i*0.21)/0.95
+		if age<=0 or age>=1: continue
+		var center = [Vector2(144,148),Vector2(799,172),Vector2(680,98),Vector2(235,105)][i]
+		var ink = Color([b.GOLD,LAMP,b.PAPER[5],b.GOLD][i],1-smoothstep(0.55,1.0,age))
+		for j in 24:
+			var ray = Vector2.UP.rotated(TAU*j/24)*(105+36*(j%2))
+			var tip = center+ray*(1-pow(1-age,3))+Vector2.DOWN*95*age*age
+			c.draw_line(tip-ray*0.14*(1-age),tip,ink,3,true)
+			b.circle(tip.x,tip.y,2,ink)
+	var lift = 1-smoothstep(0.0,0.32,elapsed)
+	var exit = smoothstep(1.58,1.85,elapsed)
+	var impact = sin(PI*smoothstep(0.48,0.67,elapsed))
+	c.draw_set_transform(Vector2(480,268+430*(lift+exit)+9*impact),-0.07+lift*0.25)
+	b.box(-238,-118,476,250,DARK,14)
+	b.box(-238,-126,476,250,b.GOLD,14)
+	b.box(-230,-118,460,234,b.CREAM,9)
+	for side in [-1,1]:
+		for j in 12: b.circle(side*218,-99+j*18,4,b.RED)
+		b.star(side*172,-65,27,b.GOLD)
+	b.label(c.t(b.g.boss()).split(" · ")[0],0,-66,42,DARK,b.LOGO,270)
+	b.label("$%d  /  $%d"%[b.s.score,b.s.goal],0,85,28,b.GREEN)
+	if elapsed>0.32:
+		var scale = 1+0.8*(1-smoothstep(0.32,0.48,elapsed))
+		c.draw_set_transform(Vector2(480,278+430*exit+9*impact),-0.13,Vector2.ONE*scale)
+		b.box(-211,-49,422,98,b.RED,7)
+		c.draw_rect(Rect2(-204,-42,408,84),b.CREAM,false,3)
+		b.label(c.t("boss_defeated"),0,0,56,b.CREAM,b.LOGO,388)
+	c.draw_set_transform(Vector2.ZERO)
+	b = null
