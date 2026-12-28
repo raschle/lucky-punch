@@ -7,6 +7,14 @@
     "Runde %02d   ·   Ziel $%d",
     "Round %02d   ·   Target $%d"
   ],
+  "market_next_round": [
+    "Gilt für die nächste Runde",
+    "Applies to the next round"
+  ],
+  "market_next_rounds": [
+    "Gilt für die nächsten %d Runden",
+    "Applies to the next %d rounds"
+  ],
   "market_pick": [
     "Angebot auswählen",
     "Select an offer"
@@ -90,15 +98,15 @@
   "trade_curse": [
     [
       "Verfluchtes Los",
-      "Ein Geldfeld auf dem linken Los\nwird für diese Runde zum ×4.",
-      "Du musst das linke Los auch in\nden nächsten 2 Runden spielen.",
-      "Schaffst du diese und die nächsten 2 Runden, bekommst du 2 Münzen extra."
+      "Ein Geldfeld auf dem linken Los\nwird nur in der 1. Runde zum ×4.",
+      "Du musst das linke Los in\nallen 3 Runden spielen.",
+      "Schaffst du alle 3 Runden, bekommst du 2 Münzen extra."
     ],
     [
       "Cursed Ticket",
-      "One cash spot on the left ticket\nbecomes ×4 for this round.",
-      "You must keep the left ticket\nfor the next 2 rounds too.",
-      "Clear this round and the next 2 rounds to earn 2 extra coins."
+      "One cash spot on the left ticket\nbecomes ×4 in the first round only.",
+      "You must play the left ticket\nin all 3 rounds.",
+      "Clear all 3 rounds to earn 2 extra coins."
     ]
   ],
   "curse_keep": [
@@ -571,6 +579,38 @@
     "Menü",
     "Menu"
   ],
+  "reset_all": [
+    "Alles zurücksetzen",
+    "Reset everything"
+  ],
+  "reset_title": [
+    "Alles zurücksetzen?",
+    "Reset everything?"
+  ],
+  "reset_details": [
+    [
+      "Dein Spielstand, deine Rekorde und alle Freischaltungen",
+      "einschließlich Talenten und Bonusmarken werden gelöscht.",
+      "Du startest mit dem Handlocher und den Standardeinstellungen."
+    ],
+    [
+      "Your saved run, records, unlocks, skills and bonus stubs",
+      "will be cleared. All settings will return to their defaults.",
+      "You’ll start again with only the Standard punch."
+    ]
+  ],
+  "reset_warning": [
+    "Das lässt sich nicht rückgängig machen.",
+    "This cannot be undone."
+  ],
+  "reset_failed": [
+    "Zurücksetzen unvollständig. Bitte Speicherzugriff prüfen und erneut versuchen.",
+    "Reset incomplete. Check storage permissions and try again."
+  ],
+  "cancel_reset": [
+    "Abbrechen",
+    "Cancel"
+  ],
   "reset_intro": [
     "Einführung zurücksetzen",
     "Reset introduction"
@@ -607,17 +647,25 @@
     "Auch diagonal",
     "Also diagonals"
   ],
+  "punch_number": [
+    "%d. Lochung",
+    "Punch %d"
+  ],
+  "target_only": [
+    "Nur dein Ziel",
+    "Target only"
+  ],
   "toolinfo": [
-    [
-      "Jede Lochung trifft nur das gewählte Feld.",
-      "Die erste Lochung trifft nur dein Ziel. Die zweite trifft auch das Feld rechts daneben.",
-      "Die erste Lochung trifft nur dein Ziel. Die zweite trifft auch alle diagonalen Nachbarn."
-    ],
-    [
-      "Each punch hits only the selected spot.",
-      "Punch 1 hits only the selected spot. Punch 2 also hits the spot to its right.",
-      "Punch 1 hits only the selected spot. Punch 2 also hits all diagonal neighbors."
-    ]
+    ["Immer nur dein Ziel", "Auch rechts", "Auch diagonal"],
+    ["Always just your target", "Also right", "Also diagonals"]
+  ],
+  "starter_tool": [
+    "Von Anfang an verfügbar",
+    "Available from the start"
+  ],
+  "tool_locked": [
+    "GESPERRT",
+    "LOCKED"
   ],
   "tool_turn": [
     "1 Drehung",
@@ -626,13 +674,29 @@
   "locks": [
     [
       "",
-      "Triff mit einer Lochung auch das Feld direkt rechts neben deinem Ziel.",
-      "Schalte den Bürolocher frei. Triff danach mit einer Lochung mindestens 5 Felder."
+      "Triff mit einer Lochung dein Ziel\nund das Feld direkt rechts davon.",
+      "Schalte den Bürolocher frei. Triff dann\nmindestens 5 Felder auf einmal."
     ],
     [
       "",
-      "Hit your target and the spot directly to its right in one punch.",
-      "Unlock the Office Punch first. Then hit at least 5 spots in a single punch."
+      "Hit your target and the spot to\nits right in a single punch.",
+      "Unlock the Office Punch, then hit\nat least 5 spots in one punch."
+    ]
+  ],
+  "star_goal": [
+    "Triff mit einer Lochung mindestens\n5 Felder, etwa mit einer Bombe.",
+    "Hit at least 5 spots in one punch.\nTry using a bomb."
+  ],
+  "tool_earned": [
+    [
+      "Drei einzelne Treffer.\nDu wählst jedes Feld selbst.",
+      "Ziel und rechtes Nachbarfeld\nmit einer Lochung treffen.",
+      "Nach Freischalten des Bürolochers\n5 oder mehr Felder auf einmal treffen."
+    ],
+    [
+      "Three separate punches.\nYou choose each spot.",
+      "Hit your target and its right\nneighbor in a single punch.",
+      "Unlock the Office Punch, then hit\n5 or more spots at once."
     ]
   ],
   "unlock_goal": [

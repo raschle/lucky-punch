@@ -55,7 +55,10 @@ func draw(b):
 		b.circle(x-97,y+31,22,NIGHT)
 		b.circle(x-97,y+31,19,EDGE)
 		b.label({"double":"×2","blind":"?","fake":"$","time":"↶","curse":"×4"}[key],x-97,y+31,24,PINK,b.LOGO,35)
-		b.label(words[0],x+21,y+31,25,b.INK,b.LOGO,186)
+		b.label(words[0],x+21,y+19,24,b.INK,b.LOGO,186)
+		var duration = c.t("market_next_round")
+		if key=="curse": duration = c.t("market_next_rounds")%b.g.Market.CURSE_ROUNDS
+		b.label(duration,x+21,y+43,15,b.RED,b.HEAD,190)
 		b.stripes(x-108,y+60,216,b.RED)
 		for section in 2:
 			var color = b.GREEN if section==0 else b.INK

@@ -1,6 +1,7 @@
 extends RefCounted
 
 const DEALS = ["double","blind","fake","time","curse"]
+const CURSE_ROUNDS = 3
 const TIME_COST = 2
 const BLIND_COINS = 3
 const CASH_BONUS = 8
@@ -77,7 +78,7 @@ static func apply_trade(s,choice):
 			s.paper = s.board.duplicate(true)
 			if choice.id=="curse":
 				s.board[0][int(choice.spots[0])] = "x4"
-				s.lock_until = int(s.round)+2
+				s.lock_until = int(s.round)+CURSE_ROUNDS-1
 			else:
 				for card in s.board:
 					for p in 9:

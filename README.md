@@ -16,7 +16,9 @@
 - Windows startet mit `build/Windows/Glueckstreffer.exe`.
 - Für den Browser starte `python3 -m http.server 8080 --bind 127.0.0.1 --directory build/Web` und öffne [Glückstreffer](http://127.0.0.1:8080/Glueckstreffer.html).
 
-Beim ersten Start zeigt dir [die Einführung](docs/willkommen.png), wie die erste Lochung funktioniert. Starte die Übung mit Eingabe oder wechsle mit Esc ins Hauptmenü. Dort kannst du die Übung jederzeit starten. **Einstellungen → Einführung zurücksetzen** öffnet den Willkommensbildschirm erneut. Dein Spielstand bleibt erhalten, bis du ihn ausdrücklich mit einer neuen Übung oder einem neuen Durchlauf überschreibst.
+Beim ersten Start zeigt dir [die Einführung](docs/willkommen.png), wie die erste Lochung funktioniert. Starte die Übung mit Eingabe oder wechsle mit Esc ins Hauptmenü. Dort kannst du die Übung jederzeit starten. **Einstellungen → Einführung zurücksetzen** öffnet den Willkommensbildschirm erneut. Dabei bleibt dein Spielstand erhalten.
+
+**Einstellungen → Alles zurücksetzen** löscht nach Bestätigung deinen Spielstand, Rekorde, Freischaltungen, Talente und Bonusmarken. Alle Einstellungen werden zurückgesetzt. Du beginnst wieder mit dem Handlocher.
 
 Die **Übung** hat zwei Runden. Der Hinweis unter den Losen passt sich deiner Auswahl an. Wenn eine Drehung hilft, markiert die Übung den passenden Pfeil und zeigt die Rechnung für das gedrehte Los. Der Bon zeigt weiterhin den aktuellen Gewinn. Nach beiden Runden führt dich [der Übungsabschluss](docs/uebung-abschluss.png) zurück ins Hauptmenü. Dort startest du mit **Neuer Durchlauf** die Kampagne. [Vor der Drehung](docs/uebung.png) · [Nach der Drehung](docs/uebung-gedreht.png)
 
@@ -146,7 +148,7 @@ Durchlauf, Marken und Talente liegen gemeinsam in `user://progress.json`. Älter
 
 ## English
 
-Open `project.godot` in Godot 4.8 Standard and press F5. Press **L** for English and **H** for help in play. On first launch, press Enter to start the tutorial or Esc to skip to the menu. **Settings → Reset introduction** reopens the welcome screen without clearing your save or unlocks. Use **Tutorial** for two fixed deals or **New Run** for 16 rounds. The tutorial highlights a suggested turn and shows its projected payout below the tickets. The receipt shows the current selection. After both tutorial rounds, return to the main menu and choose **New Run** to start the campaign. Paper Jam blocks rotations in round 4. The Taxman halves each spot’s payout, rounding down, in round 8. In round 12, the Carnival’s Carousel turns the right ticket clockwise after each punch. In round 16, the Casino halves corner payouts, rounded down, including chained hits. The Whirl ticket has two stars. Poker has a ×4 and two VOIDs. The game checks that even minimum rolls can win each deal. Some deals need a quarter turn first.
+Open `project.godot` in Godot 4.8 Standard and press F5. Press **L** for English and **H** for help in play. On first launch, press Enter to start the tutorial or Esc to skip to the menu. **Settings → Reset introduction** reopens the welcome screen without clearing your save or unlocks. **Settings → Reset everything** clears your run, records, unlocks, skills and bonus stubs after confirmation. It restores default settings and leaves only the Standard punch available. Use **Tutorial** for two fixed deals or **New Run** for 16 rounds. The tutorial highlights a suggested turn and shows its projected payout below the tickets. The receipt shows the current selection. After both tutorial rounds, return to the main menu and choose **New Run** to start the campaign. Paper Jam blocks rotations in round 4. The Taxman halves each spot’s payout, rounding down, in round 8. In round 12, the Carnival’s Carousel turns the right ticket clockwise after each punch. In round 16, the Casino halves corner payouts, rounded down, including chained hits. The Whirl ticket has two stars. Poker has a ×4 and two VOIDs. The game checks that even minimum rolls can win each deal. Some deals need a quarter turn first.
 
 Select a spot, press **B** to check the receipt, then press Enter to punch through all three tickets. Stars hit orthogonal neighbors, bombs also hit diagonals, dice multiply by 1–4 and crowns double subsequent punches this round. VOID cancels its own spot. Tab switches tickets, Q/E rotate, Esc undoes staged turns or opens the menu. Cash out with Space and keep one ticket. Each unused punch earns 1 coin. Dark holes without a number are spent. A dashed gold ring marks a hole for next round. A solid gold ×3 is ready to use now. Each fresh hole on the ticket you keep becomes a gold ×3. Hit it next round to turn $10 at that spot into $30 once. Window Seat boosts the first bonus hole each round to ×4.
 
@@ -264,6 +266,7 @@ godot --script tests/layout.gd
 godot --headless --script tests/prizes.gd
 godot --headless --script tests/prize_routes.gd
 XDG_DATA_HOME=$(mktemp -d /tmp/gl-profile-XXXXXX) godot --headless --script tests/prize_save.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/gl-profile-XXXXXX) godot --headless --script tests/reset_profile.gd
 godot --script tests/wall_view.gd
 mkdir -p build/Linux build/Windows build/Web
 godot --headless --export-release Linux

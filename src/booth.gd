@@ -15,6 +15,7 @@ const INK = Color("101e28")
 const CREAM = Color("ffeac3")
 const RED = Color("b31b1f")
 const GOLD = Color("ffcf40")
+const EXTRA_HIT = Color("ff681c")
 const GREEN = Color("085c3b")
 const PAPER = [Color("ffce59"),Color("b8dbb5"),Color("ff9680"),Color("90d2d6"),Color("ffc374"),Color("cfadfa"),Color("faaace"),Color("93c2ff"),Color("cfdfec"),Color("ffcc46"),Color("ce9fe5")]
 var c
@@ -544,15 +545,21 @@ func ticket(i,x,y,keeping):
 			target(key,cx-31,cy-31,62,62)
 		var hits = s.history[-1].hits if c.timer>0 else preview.hits
 		var active = not carousel and not keeping and c.spin<=0 and (p==c.selected or p in hits)
-		if active:
-			circle(cx,cy,32,Color("ffde00") if p==c.selected else Color("ef6123"))
-			if p==c.selected:
-				for dx in [-1,1]:
-					for dy in [-1,1]:
-						var corner = Vector2(cx+dx*30,cy+dy*30)
-						c.draw_polyline(PackedVector2Array([corner-Vector2(dx*10,0),corner,corner-Vector2(0,dy*10)]),INK,3)
-			circle(cx,cy,30,Color("fffbd9"))
-		circle(cx,cy,28,INK)
+		if active and p==c.selected:
+			circle(cx,cy,32,Color("ffde00"))
+			for dx in [-1,1]:
+				for dy in [-1,1]:
+					var corner = Vector2(cx+dx*30,cy+dy*30)
+					c.draw_polyline(PackedVector2Array([corner-Vector2(dx*10,0),corner,corner-Vector2(0,dy*10)]),INK,3)
+			circle(cx,cy,29,Color("fffbd9"))
+			circle(cx,cy,28,INK)
+		elif active:
+			circle(cx,cy,32,INK)
+			for quadrant in 4:
+				var arc_start = quadrant*PI/2
+				c.draw_arc(Vector2(cx,cy),28,arc_start+0.09,arc_start+PI/2-0.09,16,EXTRA_HIT,4,true)
+		else:
+			circle(cx,cy,28,INK)
 		var line = marked.get(p) if not keeping and c.timer<=0 else null
 		if g.blind() and i==2:
 			circle(cx,cy,25,Color("35274d"))
@@ -1079,8 +1086,97 @@ func records_panel():
 	button("back",c.t("back"),380,425,200,34,RED)
 	button("lang","DE" if c.lang else "EN",717,83,55,28)
 
+func tool_pattern(x,y,tool,press):
+	var extra = press>0 and tool!=0
+	for p in 9:
+		var px = x+(p%3-1)*18
+		var py = y+(p/3-1)*18
+		var hit = p==4 or (extra and (p==5 if tool==1 else p%2==0))
+		if hit:
+			circle(px,py+1,8,CREAM)
+			circle(px,py,8,INK)
+			circle(px,py,5,RED if p==4 else Color("f47823"))
+		else:
+			circle(px,py,7,Color(INK,0.17))
+			circle(px,py+1,5,Color(CREAM,0.8))
+
+func tool_card(i,x):
+	var available = c.unlocked[i]
+	var key = "tool"+str(i)
+	var paper = [Color("ffda86"),Color("ade1cb"),Color("ffab91")][i] if available else Color("d8cebb")
+	var y = 151
+	var left = x-132
+	var ink = INK if available else Color("48423c")
+	box(left+3,y+5,264,318,Color(0,0,0,0.42),9)
+	box(left,y,264,318,paper,8)
+	c.draw_rect(Rect2(left+8,y+8,248,302),ink,false,1)
+	for side in [-1,1]:
+		for j in 16:
+			circle(x+side*132,y+10+j*20,3,Color("053234"))
+		circle(x+side*132,y+194,10,Color("053234"))
+		star(x+side*105,y+30,9,RED if available else ink)
+	label(c.t("tools")[i],x,y+29,30,ink,LOGO,180)
+	var turns = g.campaign.turns[i]
+	var presses = int(g.campaign.presses[i])
+	var turn_text = c.t("tool_turn") if turns==1 else "%d "%turns+c.t("turns")
+	label("%d %s   ·   %s"%[presses,c.t("presses"),turn_text],x,y+57,16,ink,BODY,229)
+	stripes(left+20,y+75,224,ink)
+	for j in presses:
+		var px = x+(j-(presses-1)*0.5)*(74 if presses==3 else 112)
+		label(c.t("punch_number")%(j+1),px,y+94,14,ink,HEAD,72)
+		tool_pattern(px,y+132,i,j)
+	if i==0:
+		label(c.t("toolinfo")[0],x,y+175,16,ink,BODY,228)
+	else:
+		label(c.t("target_only"),x-56,y+175,15,ink,BODY,106)
+		label(c.t("toolinfo")[i],x+56,y+175,15,ink,BODY,111)
+	for j in 24: rect(left+15+j*10,y+194,5,1,ink)
+	var status = c.t("unlock" if available else "unlock_goal")
+	if i==0: status = c.t("starter_tool")
+	label(status.to_upper(),x,y+212,15,GREEN if available else RED,HEAD,218)
+	var hint = c.t("tool_earned" if available else "locks")[i]
+	if i==2 and not available and c.unlocked[1]: hint = c.t("star_goal")
+	var lines = hint.split("\n")
+	for j in lines.size():
+		label(lines[j],x,y+234+j*17,14,ink,BODY,232)
+	if available:
+		button(key,c.t("start"),x-98,y+270,196,32,RED,20)
+	else:
+		box(x-98,y+270,196,32,Color("b9ac96"),5)
+		c.draw_arc(Vector2(x-53,y+284),5,PI,TAU,16,ink,3,true)
+		box(x-60,y+284,14,10,ink,2)
+		label(c.t("tool_locked"),x+11,y+286,17,ink)
+
+func tool_selection():
+	for side in [-1,1]:
+		for j in 5:
+			star(480+side*450,90+j*92,5 if j%2 else 8,GOLD if j%2 else CREAM)
+	label(c.t("choose_run"),480,33,35,CREAM,LOGO,595)
+	for side in [-1,1]:
+		star(480+side*307,34,11,GOLD)
+	for level in 3:
+		var x = 64+284*level
+		var title = c.t("levels")[level]
+		if level<=c.records.totals.difficulty:
+			button("level"+str(level),title,x,65,264,42,GREEN if level==c.difficulty else INK,22)
+		else:
+			box(x,65,264,42,Color("132c32"),6)
+			label(title,x+132,77,18,CREAM)
+			label(c.t("level_lock")%c.t("levels")[level-1],x+132,96,14,Color("dcc5a4"),BODY,242)
+	box(153,114,654,30,Color("062e31"),6)
+	label(c.t("level_help")[c.difficulty],480,129,17,GOLD,BODY,630)
+	for i in 3: tool_card(i,196+284*i)
+	if c.running:
+		box(270,488,626,35,INK,5)
+		label(c.t("overwrite"),583,505,16,CREAM,BODY,601)
+	button("menu",c.t("back"),64 if c.running else 389,489,182,32)
+	button("lang","EN" if c.lang==0 else "DE",843,20,53,27)
+
 func overlay():
 	c.targets.clear()
+	if c.screen=="tools":
+		tool_selection()
+		return
 	panel()
 	match c.screen:
 		"records": records_panel()
@@ -1091,39 +1187,6 @@ func overlay():
 			label(c.t("overwrite"),480,230,22,INK,BODY,610)
 			button("back",c.t("back"),226,321,238,54)
 			button("confirm",c.t("start"),496,321,238,54,RED)
-		"tools":
-			label(c.t("choose_run"),480,96,31,RED,LOGO)
-			for level in 3:
-				var x = 183+202*level
-				var name = c.t("levels")[level]
-				if level<=c.records.totals.difficulty:
-					button("level"+str(level),name,x,124,190,34,GREEN if level==c.difficulty else INK,20)
-				else:
-					box(x,123,190,38,Color("dfc9a2"),5)
-					label(name,x+95,133,17,INK)
-					label(c.t("level_lock")%c.t("levels")[level-1],x+95,151,13,RED,BODY,182)
-			label(c.t("level_help")[c.difficulty],480,178,16,GREEN,BODY,605)
-			stripes(188,194,584,RED)
-			for i in 3:
-				var y = [202,261,340][i]
-				for p in 9:
-					var filled = p==4 or (i==1 and p==5) or (i==2 and p%2==0)
-					var pos = Vector2(215+p%3*14,y+4+p/3*14)
-					circle(pos.x,pos.y,5,INK if filled else Color("d8bc96"))
-					if filled: circle(pos.x,pos.y,3,RED)
-				if c.unlocked[i]:
-					button("tool"+str(i),c.t("tools")[i],342,y,276,36,RED,21)
-					var turns = g.campaign.turns[i]
-					label("%d "%g.campaign.presses[i]+c.t("presses"),697,y+9,15,INK,BODY,133)
-					label(c.t("tool_turn") if turns==1 else "%d "%turns+c.t("turns"),697,y+27,15,INK,BODY,133)
-				else:
-					label(c.t("tools")[i],480,y+17,21,INK)
-				label(c.t("toolinfo")[i],480,y+48,15,INK,BODY,600)
-				if i>0:
-					var status = c.t("unlock" if c.unlocked[i] else "unlock_goal")
-					label(status+"  ·  "+c.t("locks")[i],480,y+66,15,GREEN if c.unlocked[i] else RED,BODY,600)
-			if c.running: label(c.t("overwrite"),480,461,14,RED)
-			button("menu",c.t("back"),380,421,200,28)
 		"settings":
 			label(c.t("settings"),480,100,35,RED,LOGO)
 			for i in 4:
@@ -1131,8 +1194,18 @@ func overlay():
 				var value = [["Deutsch","English"][c.lang],"%d %%"%c.music_volume,"%d %%"%c.volume,c.t("on" if c.motion else "off")][i]
 				label(c.t("language" if i==0 else key),349,165+i*49,23)
 				button(key,value,503,147+i*49,192,36,INK,22)
-			button("reset_intro",c.t("reset_intro"),289,349,382,38,GREEN,21)
-			button("back",c.t("back"),380,408,200,38,RED,22)
+			button("reset_intro",c.t("reset_intro"),213,353,254,38,GREEN,19)
+			button("reset_all",c.t("reset_all"),493,353,254,38,RED,19)
+			button("back",c.t("back"),380,414,200,36,INK,21)
+		"reset":
+			label(c.t("reset_title"),480,101,32,RED,LOGO,580)
+			for i in 3:
+				label(c.t("reset_details")[i],480,175+32*i,19,INK,BODY,594)
+			stripes(253,271,454,RED)
+			label(c.t("reset_warning"),480,304,21,RED,HEAD,585)
+			if c.reset_failed: label(c.t("reset_failed"),480,340,16,RED,BODY,588)
+			button("cancel_reset",c.t("cancel_reset"),207,402,250,44,INK,21)
+			button("confirm_reset",c.t("reset_all"),503,402,250,44,RED,20)
 		"help":
 			label(version_label,735,435,16,INK,BODY,100)
 			label(c.t("help"),480,100,32,RED,LOGO)
@@ -1178,7 +1251,7 @@ func overlay():
 			button("back",c.t("back"),380,418,200,36,RED)
 			if c.reviewing and c.history_index>0: button("older","<",304,418,54,36)
 			if c.reviewing and c.history_index<s.history.size()-1: button("newer",">",602,418,54,36)
-	if c.screen not in ["settings","welcome"]: button("lang","EN" if c.lang==0 else "DE",727,86,49,27)
+	if c.screen not in ["settings","welcome","reset"]: button("lang","EN" if c.lang==0 else "DE",727,86,49,27)
 
 func practice_complete():
 	label(c.t("practice_done"),480,99,34,GREEN,LOGO,468)

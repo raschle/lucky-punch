@@ -19,6 +19,11 @@ func run():
 	c.unlocked = [true,false,false]
 	c.action("new")
 	await capture("locked")
+	assert(c.targets.has("tool0") and not c.targets.has("tool1") and not c.targets.has("tool2"))
+	c.unlocked[1] = true
+	await capture("office-only")
+	assert(c.targets.has("tool1") and not c.targets.has("tool2"))
+	c.unlocked[1] = false
 	c.action("tool0")
 	var g = c.game
 	g.s.goal = 10
@@ -49,6 +54,7 @@ func run():
 	c.action("menu")
 	c.action("new")
 	await capture("available")
+	assert(c.targets.has("tool2"))
 	c.action("lang")
 	await capture("english")
 	print("Tool unlocks and selection OK")

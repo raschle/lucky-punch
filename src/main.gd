@@ -25,6 +25,7 @@ var motion := true
 var unlocked := [true,false,false]
 var notices := []
 var history_index := -1
+var reset_failed := false
 var pending := ""
 var screen := "home"
 var previous := ""
@@ -234,6 +235,9 @@ func keypress(key):
 		action("lang")
 		return
 	if timer>0 or (spin>0 and key not in [KEY_ENTER,KEY_KP_ENTER]): return
+	if screen=="reset" and key==KEY_ESCAPE:
+		action("cancel_reset")
+		return
 	if screen=="market" and key==KEY_ESCAPE:
 		action("leave_market")
 		return
@@ -405,6 +409,17 @@ func action(id:String):
 				screen = previous
 				save_run()
 				effect = "paper"
+		"reset_all":
+			if screen!="settings": return
+			reset_failed = false
+			screen = "reset"
+		"cancel_reset":
+			if screen!="reset": return
+			screen = "settings"
+		"confirm_reset":
+			if screen!="reset" or not persistent: return
+			if Storage.reset_profile() and get_tree().reload_current_scene()==OK: return
+			reset_failed = true
 		"reset_intro":
 			screen = "welcome"
 			save_settings()

@@ -4,6 +4,18 @@
 
 ## Noch nicht veröffentlicht / Unreleased
 
+- Zusätzliche Treffer haben einen kräftigen, unterbrochenen orangefarbenen Ring mit dunklem Rand. Das Hauptziel behält seine goldene Markierung und die vier Ecken.
+- Extra hits now have a thicker, segmented orange ring with a dark outline. The main target keeps its gold highlight and corner brackets.
+
+- Jede Schwarzmarktkarte zeigt direkt unter dem Namen, wie lange das Angebot gilt. Beim verfluchten Los gilt das ×4 nur in der ersten der drei Runden.
+- Each Black Market card shows its duration below the title. The Cursed Ticket’s ×4 applies only in the first of its three rounds.
+
+- **Einstellungen → Alles zurücksetzen** löscht nach Bestätigung den laufenden Spielstand, Rekorde, Freischaltungen, Talente und Bonusmarken und stellt die Standardeinstellungen wieder her. Danach beginnt das Spiel mit der Einführung und nur dem Handlocher.
+- **Settings → Reset everything** clears your run, records, unlocks, skills and bonus stubs after confirmation. Settings return to their defaults and the welcome screen opens with only the Standard punch available.
+
+- Die Locherwahl zeigt drei Lose nebeneinander. Für jede Lochung markiert ein Raster das Ziel und die zusätzlichen Treffer. Auch gesperrte Locher zeigen ihre Drehungen und Lochungen. Der Hinweis zum Sternlocher passt sich an, sobald der Bürolocher frei ist.
+- The tool selection screen shows three tickets side by side. Each punch has its own hit diagram. Locked tools show their punch and turn counts, and the Star Punch hint updates once the Office Punch is unlocked.
+
 - Beim Drücken auf „Lochen“ oder Enter stanzt der Locher sofort durch alle drei Lose. Der Stanzton, der federnde Knopf und die herausfliegenden Papierstücke begleiten den Treffer. Erst danach folgen Würfel und Auszahlung. Eine laufende Drehung lässt sich mit der Lochung direkt abschließen.
 - Pressing Punch or Enter immediately cuts through all three tickets. The punch sound, button rebound and paper cutouts accompany the hit. Dice and payout follow. Punching during a turn immediately completes it and uses the rotated layout.
 
