@@ -32,7 +32,9 @@ var running := false
 var selected := 2
 var ticket := 0
 var keyboard := false
-const PUNCH_TIME := 0.78
+# Contact starts on press. The last part of the timer is the score transfer.
+const IMPACT_TIME := 0.12
+const PUNCH_TIME := 0.62
 var payout = preload("res://src/payout.gd").new()
 const ROLL_TIME := 0.62
 const REVEAL_TIME := 0.55
@@ -46,6 +48,7 @@ var marquee := 0.0
 var deal_time := 0.0
 var direction := 1
 var before := []
+var punch_preview := {}
 var prior_score := 0
 var player := Effects.new()
 var hover := ""
@@ -131,8 +134,11 @@ func _draw():
 	targets.clear()
 	booth.paint(self)
 
+func punch_age() -> float:
+	return maxf(0,IMPACT_TIME+payout.dice_time+payout.duration+PUNCH_TIME-timer)
+
 func roll_time_left() -> float:
-	return maxf(timer-PUNCH_TIME-payout.duration-REVEAL_TIME,0)
+	return clampf(timer-PUNCH_TIME-payout.duration-REVEAL_TIME,0,ROLL_TIME) if payout.dice_time>0 else 0.0
 
 func _process(delta):
 	if screen in ["boss_intro","market"] and motion:
@@ -183,8 +189,6 @@ func _process(delta):
 			player.effect("tick",volume)
 		if old>0.42 and timer<=0.42 and game.s.history[-1].pay>0:
 			player.effect("coin",volume)
-		if old>PUNCH_TIME*0.8 and timer<=PUNCH_TIME*0.8:
-			player.effect("snap",volume)
 		if old>0.15 and timer<=0.15 and game.s.score>=game.s.goal and prior_score<game.s.goal:
 			player.effect("bell",volume)
 		queue_redraw()
@@ -229,7 +233,7 @@ func keypress(key):
 	if key==KEY_L:
 		action("lang")
 		return
-	if timer>0 or spin>0: return
+	if timer>0 or (spin>0 and key not in [KEY_ENTER,KEY_KP_ENTER]): return
 	if screen=="market" and key==KEY_ESCAPE:
 		action("leave_market")
 		return
@@ -331,7 +335,7 @@ func commit_hit(punched):
 	save_run()
 
 func action(id:String):
-	if not id or timer>0 or victory_timer>0 or spin>0: return
+	if not id or timer>0 or victory_timer>0 or (spin>0 and id!="punch"): return
 	if id=="confirm":
 		id = pending
 	elif running and id in ["training","tool0","tool1","tool2"]:
@@ -508,14 +512,17 @@ func action(id:String):
 			if id=="punch":
 				prior_score = game.s.score
 				before = game.board()
+				if motion: punch_preview = {} if game.blind() else game.preview(selected)
 				if not game.punch(selected): return
+				spin = 0.0
+				player.effect("snap",volume)
+				effect = ""
 				var receipt_data = game.s.history[-1]
 				if motion:
 					payout.prepare(receipt_data,ROLL_TIME,REVEAL_TIME,game.punch_cues)
-					timer = PUNCH_TIME+payout.duration+payout.dice_time
-					effect = "tick" if timer>PUNCH_TIME else ""
-				else:
-					effect = "bell" if prior_score<game.s.goal and game.s.score>=game.s.goal else "snap"
+					timer = IMPACT_TIME+payout.dice_time+payout.duration+PUNCH_TIME
+				elif prior_score<game.s.goal and game.s.score>=game.s.goal:
+					effect = "bell"
 			elif not game.collect(): return
 			if game.s.has("review"): save_progress()
 			else: commit_hit(id=="punch")

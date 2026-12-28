@@ -25,6 +25,9 @@ func run():
 	scene.selected = 2
 	await capture("before")
 	scene.action("punch")
+	await capture("impact")
+	assert(scene.booth.striking and scene.roll_time_left()==scene.ROLL_TIME)
+	assert(scene.booth.cards[1][2]=="cut" and not scene.booth.step)
 	var factor = g.s.history[-1].rolls[0].factor
 	assert(g.s.score==10*factor)
 	assert(scene.timer>2)

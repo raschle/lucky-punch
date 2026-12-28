@@ -34,7 +34,15 @@ func run():
 	scene.action("back")
 	g.s.gear = ["spring","center","big","loaded","window","foil"]
 	await capture("before")
-	scene.action("punch")
+	var press = InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.position = scene.targets.punch.get_center()
+	press.pressed = true
+	scene._input(press)
+	await capture("impact")
+	assert(scene.booth.striking and not scene.booth.step)
+	assert(scene.prior_score==0 and scene.targets.is_empty())
+	for card in scene.booth.cards: assert(card[scene.selected]=="cut")
 	assert(g.s.score==120)
 	var saved = g.s.duplicate(true)
 	if OS.get_environment("PAYOUT_FRAMES"):
@@ -60,7 +68,11 @@ func run():
 		g.s.gear = keys.slice(i,i+6)
 		await capture("set"+str(i))
 	scene.selected = 0
-	scene.action("punch")
+	scene.action("right0")
+	assert(scene.spin>0)
+	var rotated = g.board()
+	scene.keypress(KEY_ENTER)
+	assert(scene.spin==0 and scene.before==rotated and scene.timer>0)
 	var skip = InputEventKey.new()
 	skip.pressed = true
 	skip.keycode = KEY_SPACE

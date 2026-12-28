@@ -30,6 +30,7 @@ var lesson := {}
 var step = null
 var step_index := -1
 var step_phase := 0.0
+var striking := false
 var demo = preload("res://src/game.gd").new()
 var cards
 var styles = {}
@@ -246,7 +247,9 @@ func paint(controller):
 	step_index = c.payout.index(c.timer-c.PUNCH_TIME)
 	step = c.payout.steps[step_index] if step_index>=0 else null
 	if step: step_phase = c.payout.phase(c.timer-c.PUNCH_TIME)
-	cards = c.before if c.timer>c.PUNCH_TIME*0.8 else g.board()
+	striking = c.timer>0 and c.punch_age()<c.IMPACT_TIME
+	# Show the cut board immediately. Carousel turns only after the payout.
+	cards = g.board([0,0,-1]) if c.timer>c.PUNCH_TIME and g.boss()=="carousel" else g.board()
 	preview = g.preview(c.selected)
 	if g.blind():
 		cards[2].fill("empty")
@@ -307,11 +310,14 @@ func paint(controller):
 	else:
 		footer()
 	if s.has("review") and c.timer<=0: alley.review(self)
-	if c.timer>c.PUNCH_TIME:
-		if step: fx.fly(self)
+	if c.timer>0:
 		c.targets.clear()
-	elif c.timer>0:
-		animation()
+		if c.punch_age()<0.35: impact(c.punch_age()/0.35)
+		if step: fx.fly(self)
+		if c.timer<=c.PUNCH_TIME:
+			var progress = 1.0-c.timer/c.PUNCH_TIME
+			fx.after_hit(self,progress)
+			deposit(progress)
 	c.draw_texture(grain,Vector2.ZERO)
 	c = null
 
@@ -523,7 +529,7 @@ func ticket(i,x,y,keeping):
 	var angle = -c.direction*PI/2*smoothstep(0.0,0.19,c.spin) if c.ticket==i else 0.0
 	# The model already turned the right ticket. Show the punch at the old
 	# position first, then catch up with the committed orientation.
-	var carousel = i==2 and g.boss()=="carousel" and c.timer>0 and c.timer<=c.PUNCH_TIME*0.8
+	var carousel = i==2 and g.boss()=="carousel" and c.timer>0 and c.timer<=c.PUNCH_TIME
 	if carousel: angle = -PI/2*smoothstep(0.05,0.53,c.timer/c.PUNCH_TIME)
 	var extent = absf(cos(angle))+absf(sin(angle))
 	var zoom = 95.0/(65*extent+30)
@@ -547,18 +553,19 @@ func ticket(i,x,y,keeping):
 						c.draw_polyline(PackedVector2Array([corner-Vector2(dx*10,0),corner,corner-Vector2(0,dy*10)]),INK,3)
 			circle(cx,cy,30,Color("fffbd9"))
 		circle(cx,cy,28,INK)
-		var line = marked.get(p) if not keeping and (c.timer<=0 or c.timer>c.PUNCH_TIME*0.8) else null
+		var line = marked.get(p) if not keeping and c.timer<=0 else null
 		if g.blind() and i==2:
 			circle(cx,cy,25,Color("35274d"))
 			label("?",cx,cy,32,GOLD,LOGO)
 			continue
 		if v in ["bonus","aged","cut","empty"]:
-			hole(cx,cy,v,keeping,line and line.marks.get(i)=="window")
+			var fresh = c.timer>c.PUNCH_TIME and p in hits
+			hole(cx,cy,"empty" if fresh else v,keeping,line and line.marks.get(i)=="window")
+			if fresh and not striking and shown.rolls and str(c.before[i][p])=="die":
+				die_at(i,p,cx,cy)
 		else:
 			circle(cx,cy,25,Color("fff7c7") if active or key==c.hover else CREAM)
-			if v=="die" and c.timer>c.PUNCH_TIME*0.8 and p in hits:
-				die_at(i,p,cx,cy)
-			elif v in ["star","die","bomb","crown"]:
+			if v in ["star","die","bomb","crown"]:
 				symbol(v,cx,cy)
 			elif v=="x2" and "foil" in s.gear and g.Rules.adjacent(values,p):
 				circle(cx,cy,24,GREEN)
@@ -571,7 +578,7 @@ func ticket(i,x,y,keeping):
 				label(c.t("void"),cx,cy,20,RED,HEAD,46)
 			else:
 				printed_amount(v,cx,cy)
-		if not g.blind() and not keeping and s.gear and c.spin<=0 and (c.timer<=0 or c.timer>c.PUNCH_TIME*0.8) and g.Rules.legal(cards,p):
+		if not g.blind() and not keeping and s.gear and c.spin<=0 and c.timer<=0 and g.Rules.legal(cards,p):
 			var mark = field_mark(i,p,v,line)
 			if mark: mark_label(cx+16,cy+24,mark)
 		if not g.blind() and not keeping and c.spin<=0 and c.timer==0 and not s.tutorial:
@@ -651,8 +658,6 @@ func die_at(ticket_index,p,x,y):
 			label("×%d"%roll.factor,0,-1,23,CREAM,HEAD,37)
 			c.draw_set_transform(Vector2.ZERO)
 		return
-	# Cancelled positions keep their printed symbol until the cut.
-	symbol("die",x,y)
 
 func roll_text(roll):
 	if roll.raw!=roll.factor: return "%d → ×%d"%[roll.raw,roll.factor]
@@ -769,8 +774,8 @@ func deposit(progress):
 	if c.prior_score<s.goal and s.score>=s.goal: celebrate(progress)
 
 func punch_head(pos,progress):
-	# The steel rim makes contact at 20%, in sync with the board swap.
-	var contact = smoothstep(0.0,0.20,progress)*(1-smoothstep(0.24,0.44,progress))
+	# Start at full compression and spring back off the cut edge.
+	var contact = 1-smoothstep(0.06,0.5,progress)
 	if contact<=0: return
 	var radius = 29+7*(1-contact)
 	var center = pos-Vector2(0,10*(1-contact))
@@ -784,8 +789,8 @@ func paper_disc(pos,i,p,t):
 	var v = str(c.before[i][p])
 	if not g.Rules.printed(v): return
 	var side = -1 if (i+p)%2 else 1
-	var point = pos+Vector2(side*(35+9*i)*t,172*t*t-110*t)
-	var size = 1.0-smoothstep(0.04,0.88,t)
+	var point = pos+Vector2(side*(13+(48+8*i)*t),-21+145*t*t-170*t)
+	var size = 0.82*(1.0-smoothstep(0.04,0.96,t))
 	if size<=0: return
 	var tilt = 0.12+0.88*absf(cos(TAU*t))
 	c.draw_set_transform(point,side*t*3.4,Vector2(size,size*tilt))
@@ -796,25 +801,21 @@ func paper_disc(pos,i,p,t):
 	else: printed_amount(v,0,0)
 	c.draw_set_transform(Vector2.ZERO)
 
-func animation():
-	var progress = 1.0-c.timer/c.PUNCH_TIME
+func impact(t):
 	for i in 3:
-		for p in s.history[-1].hits:
-			var pos = Vector2(139+i*272+int(p)%3*68,195+floor(p/3.0)*65)
+		for p in shown.hits:
 			if str(c.before[i][p]) in ["empty","cut"]: continue
-			if progress<0.44: punch_head(pos,progress)
-			if progress>0.2:
-				var t = (progress-0.2)/0.8
-				if p==c.selected: paper_disc(pos,i,p,t)
-				for j in 6:
-					var a = j*2.4+p+i
-					var dot = pos+Vector2(cos(a)*84*t,sin(a)*85*t+95*t*t)
-					c.draw_set_transform(dot,a+8*t)
-					var radius = 5*(1-t)
-					rect(-radius,-radius*0.6,2*radius,1.2*radius,PAPER[(j+i)%PAPER.size()])
-				c.draw_set_transform(Vector2.ZERO)
-	fx.after_hit(self,progress)
-	deposit(progress)
+			var pos = fx.origin(self,"",i,p)
+			punch_head(pos,t)
+			if p==s.last: paper_disc(pos,i,p,t)
+			for j in 7:
+				var a = j*2.4+p+i
+				var ray = Vector2.from_angle(a)
+				var dot = pos+ray*(30+(52+j*6)*t)+Vector2.DOWN*(105*t*t-40*t)
+				c.draw_set_transform(dot,a+8*t)
+				var radius = 5*(1-t)
+				rect(-radius,-radius*0.6,2*radius,1.2*radius,PAPER[(j+i)%PAPER.size()])
+			c.draw_set_transform(Vector2.ZERO)
 
 func amount(lo,hi):
 	return "$%d"%lo if lo==hi else "$%d–$%d"%[lo,hi]
@@ -875,20 +876,23 @@ func footer():
 	if step:
 		count_banner()
 		return
-	if c.timer>c.PUNCH_TIME and shown.rolls:
+	if not striking and c.timer>c.PUNCH_TIME and shown.rolls:
 		roll_banner()
 		return
 	var r = preview
 	var last = c.timer>0 or (not r.legal and s.history and s.history[-1].round==g.number() and c.selected==s.last and g.available()==s.turns)
 	if last: r = s.history[-1]
+	if striking:
+		r = c.punch_preview
+		last = false
 	rect(23,424,419,76,Color(0,0,0,0.5))
 	rect(20,420,419,76,CREAM)
 	for i in 2:
 		for j in 2: rect(30+i*389+j*5,425,3,66,RED)
 		for j in 7: circle(20+i*419,425+j*11,3,Color("042f31"))
-	if g.blind():
+	if g.blind() or (striking and not r):
 		label(c.t("blind_receipt"),230,458,24,INK,HEAD,370)
-	elif preview.legal or last:
+	elif r.legal or last:
 		target("lastbon" if last else "receipt",20,420,419,76)
 		var formula = c.t("void")+(" + "+r.formula if r.pay else "") if r.void else r.formula
 		if r.lines.size()>1:
@@ -907,17 +911,17 @@ func footer():
 		c.draw_set_transform(Vector2.ZERO)
 	else:
 		label(c.t("spent"),229,458,27,RED)
-	var press = 1.0-c.timer/c.PUNCH_TIME
-	var down = roundi(6*smoothstep(0.0,0.2,press)*(1.0-smoothstep(0.24,0.51,press)))
+	var down = roundi(8*(1-smoothstep(0.035,c.IMPACT_TIME,c.punch_age()))) if striking else 0
 	patch(451,414+down,279,91,861,738,472,191)
 	rect(572,431+down,141,48,Color("ac100c") if c.hover!="punch" else RED)
 	label(c.t("punch"),641,455+down,35,CREAM,HEAD,137)
-	if preview.legal:
+	if striking or preview.legal:
 		target("punch",451,418,277,81)
 	else:
 		rect(451,414+down,279,91,Color(0,0.16,0.17,0.58))
 	var hint = practice_hint() if s.tutorial else c.t("turnhint")
 	if c.timer>0:
+		if striking: patch(747,413,190,89,1344,745,315,176)
 		hint = c.t("skip_count")
 	elif s.score>=s.goal:
 		button("collect",c.t("collect")+"  +%d"%g.reward(),749,434,188,47,GREEN,23)

@@ -34,10 +34,13 @@ func _ready():
 				"tick":
 					value = (sin(t*1900)+noise)*exp(-120*t)*0.23
 				"snap":
-					value = (noise+sin(t*2100))*exp(-55*t)*0.28
-					if t>0.055:
-						var u = t-0.055
-						value += (noise*0.55+sin(u*760)*0.37+sin(u*6820)*0.15)*exp(-29*u)
+					# Paper tears at contact, followed by the spring catching on release.
+					var body = sin(620*t+7*(1-exp(-85*t)))
+					value = 0.46*body*exp(-39*t)+0.48*noise*exp(-110*t)
+					value += 0.16*sin(4900*t)*exp(-74*t)
+					if t>0.068:
+						var u = t-0.068
+						value += (noise*0.22+sin(u*1710)*0.16+sin(u*7920)*0.1)*exp(-48*u)
 			bytes.encode_s16(i*2,int(clampf(value,-1,1)*30000))
 		wave.format = AudioStreamWAV.FORMAT_16_BITS
 		wave.mix_rate = 22050

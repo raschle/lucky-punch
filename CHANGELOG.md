@@ -2,6 +2,11 @@
 
 [Spielanleitung](README.md) · [Preise und Effekte / Prices and effects](docs/prizes.md) · [Balance-Tests](docs/balancing.md)
 
+## Noch nicht veröffentlicht / Unreleased
+
+- Beim Drücken auf „Lochen“ oder Enter stanzt der Locher sofort durch alle drei Lose. Der Stanzton, der federnde Knopf und die herausfliegenden Papierstücke begleiten den Treffer. Erst danach folgen Würfel und Auszahlung. Eine laufende Drehung lässt sich mit der Lochung direkt abschließen.
+- Pressing Punch or Enter immediately cuts through all three tickets. The punch sound, button rebound and paper cutouts accompany the hit. Dice and payout follow. Punching during a turn immediately completes it and uses the rotated layout.
+
 ## 2026-12-28 · v1.1.0 · Locher, Schwarzmarkt und Bosse / Punches, Black Market and bosses
 
 ### Deutsch
